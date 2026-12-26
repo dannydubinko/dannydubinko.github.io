@@ -217,6 +217,16 @@ h1{font-size:clamp(72px,6.4vw,124px)}
 .arrow:hover{background:color-mix(in srgb,var(--ac) 80%,transparent)}.arrow.prev{left:0}.arrow.next2{right:0}
 @media(hover:none){.arrow{display:none}}
 .bare .arrow{bottom:6px}
+.rec{margin:10px 0 44px;max-width:820px}.rec h2{margin:0 0 6px;font-size:clamp(24px,2.4vw,36px)}.rec .note{margin:0 0 18px}
+#recform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px;border-radius:18px;background:var(--card);color-scheme:dark}
+#recform label{display:grid;gap:6px;align-content:start;font-size:13px;color:var(--mu)}
+#recform .wide,#recform button.btn{grid-column:1/-1}
+#recform input:not([type=checkbox]),#recform select,#recform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#f2ece8;background:var(--bg);border:1px solid var(--dot);border-radius:12px;padding:11px 13px}
+#recform :is(input,select,textarea):focus{outline:2px solid var(--ac);outline-offset:1px}#recform textarea{resize:vertical}
+#recform button.btn{justify-self:start;border:0;font-family:inherit}
+#recform .hp{position:absolute;left:-9999px}
+#recform .status{margin:0;font-size:14px;color:var(--mu)}#recform .status:empty{display:none}#recform .status button{font:inherit;color:var(--ac);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){#recform{grid-template-columns:1fr;padding:16px}}
 .note{color:var(--mu);font-size:clamp(15px,1.2vw,19px);max-width:60ch;margin:-6px 0 30px}
 </style></head><body><div class="glow"></div><div class="wrap" id="app"></div>
 <script>const IMG = 'assets/images/';
@@ -367,7 +377,29 @@ const LIFE={
 /*END LIFE*/
 const card=([t,sub,badge,src],bare)=>`<figure class="card2"><div class="art"><span>${t}</span>${src?`<img src="${src}" alt="Cover of ${t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${badge?`<em>${badge}</em>`:''}</div>${bare?'':`<figcaption><b>${t}</b>${sub?`<small>${sub}</small>`:''}</figcaption>`}</figure>`;
 const row=(title,list,bare)=>`<section class="shelfrow${bare?' bare':''}"><h2>${title}</h2><div class="rail"><button class="arrow prev" data-slide="-1" aria-label="Scroll ${title} left" hidden>‹</button><div class="row">${list.map(x=>card(x,bare)).join('')}</div><button class="arrow next2" data-slide="1" aria-label="Scroll ${title} right">›</button></div></section>`;
-const lifePage=()=>`<h1 class="title">Life</h1><p class="note">I’ve read and watched a lot more than this, I just can’t remember it all. I’ll keep adding.</p>${row('Books',LIFE.books,true)}${row('Up next',LIFE.next,true)}${row('Anime and manga',LIFE.anime)}${row('Movies',LIFE.movies)}`;
+// Recommendations: with a Web3Forms key they land in Daniel's inbox; without one the visitor's own email app opens, filled in
+const REC_KEY='';
+const recBox=()=>`<section class="rec"><h2>Recommend me something</h2><p class="note">A book, an anime, a movie. Tell me why, that part is a must.</p>
+<form id="recform">
+<label>What is it?<select name="type"><option>Book</option><option>Anime or manga</option><option>Movie</option><option>Show</option><option>Something else</option></select></label>
+<label>Title<input name="title" required maxlength="120" autocomplete="off"></label>
+<label class="wide">Why should I?<textarea name="why" required maxlength="1000" rows="4"></textarea></label>
+<label class="wide">Your name, if you like<input name="name" maxlength="60" autocomplete="name"></label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" aria-hidden="true">
+<button class="btn" type="submit">Send it to me</button>
+<p class="status wide" role="status"></p>
+</form></section>`;
+async function recommend(f){
+ const v=n=>f.elements[n].value.trim(),say=f.querySelector('.status');
+ for(const [n,msg] of [['title','Add the title.'],['why','Tell me why, that part is a must.']])if(!v(n)){f.elements[n].setCustomValidity(msg);f.reportValidity();return}
+ if(f.elements.botcheck.checked)return;
+ const subject=`Recommendation: ${v('title')} (${v('type')})`,text=`${v('type')}: ${v('title')}\n\nWhy:\n${v('why')}\n\nFrom: ${v('name')||'someone who did not say'}`;
+ if(REC_KEY){say.textContent='Sending…';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:REC_KEY,subject,from_name:'Life page',message:text})});if(!(await r.json()).success)throw 0;f.reset();say.textContent='Sent. Thank you!';return}catch(x){}}
+ f.dataset.text=subject+'\n\n'+text;
+ say.innerHTML='Your email app should open with it filled in. Press send there. Nothing opened? <button type="button" data-copy>Copy it</button> and email daniel.dubinko@gmail.com.';
+ location.href=`mailto:daniel.dubinko@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+}
+const lifePage=()=>`<h1 class="title">Life</h1><p class="note">I’ve read and watched a lot more than this, I just can’t remember it all. I’ll keep adding.</p>${row('Books',LIFE.books,true)}${row('Up next',LIFE.next,true)}${row('Anime and manga',LIFE.anime)}${row('Movies',LIFE.movies)}${recBox()}`;
 // an arrow shows only when there is more to see on its side
 function arrows(){app.querySelectorAll('.rail').forEach(r=>{const l=r.querySelector('.row');r.querySelector('.prev').hidden=l.scrollLeft<8;r.querySelector('.next2').hidden=l.scrollLeft+l.clientWidth>l.scrollWidth-8})}
 // the public apps. On the home page: no bullet points, a link to Projects instead
@@ -436,7 +468,10 @@ const app=document.getElementById('app');
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
 function robot(i){app.querySelectorAll('#rtabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));document.getElementById('rpanel').innerHTML=panel(i)}
 function go(page,sec){setTimeout(arrows,60);try{history.replaceState(null,'',page==='home'?location.pathname:'#'+page)}catch(e){}app.querySelectorAll('main').forEach(m=>m.hidden=m.dataset.page!==page);app.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.to===page));window.scrollTo({top:0,behavior:'instant'});if(sec&&sec!=='apps')document.getElementById('p-'+sec).scrollIntoView({behavior:'instant'})}
-app.addEventListener('click',e=>{const slide=e.target.closest('[data-slide]');if(slide){const l=slide.parentNode.querySelector('.row');l.scrollBy({left:+slide.dataset.slide*l.clientWidth*.8,behavior:'smooth'});return}
+app.addEventListener('submit',e=>{if(e.target.id==='recform'){e.preventDefault();recommend(e.target)}});
+app.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+app.addEventListener('click',e=>{const copy=e.target.closest('[data-copy]');if(copy){navigator.clipboard.writeText(copy.closest('form').dataset.text).then(()=>copy.textContent='Copied').catch(()=>{});return}
+ const slide=e.target.closest('[data-slide]');if(slide){const l=slide.parentNode.querySelector('.row');l.scrollBy({left:+slide.dataset.slide*l.clientWidth*.8,behavior:'smooth'});return}
  const r=e.target.closest('#rtabs button'),a=e.target.closest('[data-to]');
  if(r)robot(+r.dataset.i);else if(a)go(a.dataset.to,a.dataset.sec);else if(e.target.closest('[data-hello]'))document.getElementById('contact').scrollIntoView({behavior:'smooth'})});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('sq'))e.target.click()});
