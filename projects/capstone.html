@@ -1,157 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capstone Project | Daniel Dubinko</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .project-page {
-            margin-top: 100px;
-        }
-
-        .project-content {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-        }
-
-        .project-content h2 {
-            margin-bottom: 20px;
-            font-size: 2.5rem;
-        }
-
-        .project-content h3 {
-            margin-top: 25px;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Litter-collecting robot | Daniel Dubinko</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='12' y='46' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23fff'%3Ed%3C/text%3E%3Ccircle cx='47' cy='42' r='6' fill='%23D97757'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/project.css">
 </head>
-
-<body>
-    <nav>
-        <div class="nav-container nav-grid">
-            <div class="nav-left">
-                <h1 class="logo"><a href="../index.html"
-                        style="text-decoration: none; color: inherit;">danieldubinko.</a></h1>
-            </div>
-            <div class="nav-center">
-                <a href="../index.html">
-                    <img src="../assets/images/logo.png" alt="Logo" class="center-logo">
-                </a>
-            </div>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="../index.html#projects"
-                            style="text-decoration: none; color: var(--text-main); font-weight: bold;"><i
-                                class="fas fa-arrow-left"></i> Back to Projects</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="section project-page">
-        <div class="container">
-            <div class="project-content">
-                <h2>Autonomous Litter-Collecting Robot Capstone Project</h2>
-
-                <a href="https://github.com/dannydubinko/autonomous-litter-bot-capstone" target="_blank"
-                    class="btn-repo"
-                    style="margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fab fa-github"></i> View Repository
-                </a>
-                <a href="https://www.youtube.com/watch?v=BLDHaaSrFvM" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch Capstone Video
-                </a>
-                <a href="https://www.youtube.com/watch?v=UhlzwNPbjsI" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch SLAM Mapping
-                </a>
-
-
-                <div class="project-meta">
-                    <h3 id="project-description">Project Description</h3>
-
-                    <p class="project-description">Unitree Go1 Litter Collecting Autononomus Robot<br><br>
-
-                        An autonomous, vision-guided litter-collection system built on the Unitree Go1 quadruped
-                        robotics platform.
-                        This project integrates simultaneous localization and mapping (SLAM),
-                        advanced sensor fusion, object detection, and mobile autonomy to identify, navigate toward, and
-                        collect surface litter in real-time.
-                    </p>
-                    <br>
-
-                </div>
-
-                <br>
-                <h4 id="table-of-contents">Table of Contents</h4>
-                <p style="margin-top: 10px; margin-bottom: 20px; font-weight: bold; font-size: 0.9em;">
-                    <a href="#poster" style="color: var(--text-muted); text-decoration: none;">Poster</a> &bull;
-                    <a href="#system-design" style="color: var(--text-muted); text-decoration: none;">System Design</a>
-                    &bull;
-                    <a href="#nav2-slam" style="color: var(--text-muted); text-decoration: none;">Nav2 & SLAM</a> &bull;
-                    <a href="#object-detection" style="color: var(--text-muted); text-decoration: none;">Object
-                        Detection</a>
-                </p>
-
-                <img src="../assets/images/capstone/capstone_image.png" alt="Picture of built capstone"
-                    style="width:100%; border-radius:8px;">
-                <a href="https://www.youtube.com/watch?v=BLDHaaSrFvM" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch Capstone Video
-                </a>
-
-
-
-                <h3 id="poster">Poster</h3>
-                <img src="../assets/images/capstone/capstone_poster.jpg" alt="Capstone Poster" style="width:100%;">
-
-                <h3 id="system-design">System Design</h3>
-                <img src="../assets/images/capstone/capstone_flowchart.jpg" alt="Capstone Flowchart" style="width:100%;">
-
-                <h3 id="nav2-slam">Nav2 & SLAM</h3>
-
-                <img src="../assets/images/capstone/slam_map.png" alt="Capstone SLAM" style="width:100%;">
-                <a href="https://www.youtube.com/watch?v=UhlzwNPbjsI" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch SLAM Mapping
-                </a>
-                <p>Built a self-contained external localization unit designed to be deployed across any Go1 platform by
-                    mounting a LiDAR
-                    and IMU with a custom foam dampening mount to reduce vibration-induced IMU noise during locomotion.
-                </p>
-                <img src="../assets/images/capstone/lidar_imu.jpg" alt="Capstone Lidar IMU" style="width:100%;">
-
-                <h3 id="object-detection">Object Detection</h3>
-                <img src="../assets/images/capstone/can_segmentation.png" alt="Capstone Can Segmentation"
-                    style="width:100%;">
-                <p>An object detection pipeline using YOLOv8 to identify and localize litter items
-                    in the robot’s field of view. This system performs real-time detection and projects
-                    the can's postition onto the 2D global map to guide the robot’s navigation and collection
-                    maneuvers, enabling autonomous litter identification and targeting.
-                </p>
-
-
-
-                <!-- 
-                <h3>Hardware & Communication</h3>
-                <p>URDF Configuration and UDP setup for low-latency communication.</p>
-                <img src="path/to/urdf-visual.png" alt="URDF" style="width:100%;">
-                <p><strong>UDP Explanation:</strong> [Insert brief explanation of UDP setup here].</p>
-
-                <h3>Final Output</h3>
-                <img src="path/to/final-rqt-graph.png" alt="Final RQT Graph" style="width:100%;"> -->
-            </div>
-        </div>
-    </section>
-</body>
-
+<body><div class="glow"></div><div class="wrap">
+<header><a class="logo" href="../index.html">daniel<span>.</span></a><nav><a href="../index.html">Home</a><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#life">Life</a></nav><a class="btn" href="#contact">Say hello</a></header>
+<main>
+<a class="back" href="../index.html#projects">← All projects</a>
+<section class="top has-cover"><div><span class="kicker">Robotics · Capstone</span><h1>Autonomous Litter-Collecting Robot Capstone Project</h1>
+<p class="lead">An autonomous, vision-guided litter-collection system built on the Unitree Go1 quadruped robotics platform. This project integrates simultaneous localization and mapping (SLAM), advanced sensor fusion, object detection, and mobile autonomy to identify, navigate toward, and collect surface litter in real-time.</p>
+<div class="links"><a href="https://github.com/dannydubinko/autonomous-litter-bot-capstone" target="_blank" rel="noopener">View Repository</a><a href="https://www.youtube.com/watch?v=BLDHaaSrFvM" target="_blank" rel="noopener">Watch Capstone Video</a><a href="https://www.youtube.com/watch?v=UhlzwNPbjsI" target="_blank" rel="noopener">Watch SLAM Mapping</a></div>
+<div class="chips"><a href="#poster">Poster</a><a href="#system-design">System Design</a><a href="#nav2-slam">Nav2 &amp; SLAM</a><a href="#object-detection">Object Detection</a></div>
+</div><figure class="cover"><a class="frame" href="../assets/site/projects/capstone_image.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/capstone_image.jpg" alt="Picture of built capstone" width="1750" height="870"></a></figure></section>
+<section class="block split" id="poster"><div class="words"><h2>Poster</h2></div><div class="pics one"><figure><a class="frame" href="../assets/site/projects/capstone_poster.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/capstone_poster.jpg" alt="Capstone Poster" width="1800" height="1200" loading="lazy"></a></figure></div></section>
+<section class="block split" id="system-design"><div class="words"><h2>System Design</h2></div><div class="pics one"><figure><a class="frame" href="../assets/site/projects/capstone_flowchart.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/capstone_flowchart.jpg" alt="Capstone Flowchart" width="1800" height="1200" loading="lazy"></a></figure></div></section>
+<section class="block split" id="nav2-slam"><div class="words"><h2>Nav2 &amp; SLAM</h2><p>Built a self-contained external localization unit designed to be deployed across any Go1 platform by mounting a LiDAR and IMU with a custom foam dampening mount to reduce vibration-induced IMU noise during locomotion.</p></div><div class="pics"><figure><a class="frame" href="../assets/site/projects/slam_map.png" target="_blank" rel="noopener"><img src="../assets/site/projects/slam_map.png" alt="Capstone SLAM" width="1450" height="1062" loading="lazy"></a></figure><figure><a class="frame" href="../assets/site/projects/lidar_imu.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/lidar_imu.jpg" alt="Capstone Lidar IMU" width="1800" height="948" loading="lazy"></a></figure></div></section>
+<section class="block split" id="object-detection"><div class="words"><h2>Object Detection</h2><p>An object detection pipeline using YOLOv8 to identify and localize litter items in the robot’s field of view. This system performs real-time detection and projects the can's position onto the 2D global map to guide the robot’s navigation and collection maneuvers, enabling autonomous litter identification and targeting.</p></div><div class="pics one"><figure><a class="frame" href="../assets/site/projects/can_segmentation.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/can_segmentation.jpg" alt="Capstone Can Segmentation" width="1800" height="636" loading="lazy"></a></figure></div></section>
+<a class="next" href="flipwalker.html">Next project<b>FlipWalker →</b></a>
+</main>
+<h2 id="contact">Say hello</h2>
+<div class="contact"><a href="mailto:daniel.dubinko@gmail.com"><b>Email</b><span>daniel.dubinko@gmail.com</span></a><a href="https://www.linkedin.com/in/danieldubinko/" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/danieldubinko</span></a><a href="https://github.com/dannydubinko" target="_blank" rel="noopener"><b>GitHub</b><span>dannydubinko</span></a><a href="../assets/docs/resume.pdf" target="_blank" rel="noopener"><b>Resume</b><span>Open the PDF</span></a></div>
+<footer><span>© Daniel Dubinko</span></footer>
+</div></body>
 </html>

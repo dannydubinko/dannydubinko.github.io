@@ -1,116 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autonomous CO2 Robot | Daniel Dubinko</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .project-page {
-            margin-top: 100px;
-        }
-
-        .project-content {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-        }
-
-        .project-content h2 {
-            margin-bottom: 20px;
-            font-size: 2.5rem;
-        }
-
-        .project-content h3 {
-            margin-top: 25px;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air quality rover | Daniel Dubinko</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='12' y='46' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23fff'%3Ed%3C/text%3E%3Ccircle cx='47' cy='42' r='6' fill='%23D97757'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/project.css">
 </head>
-
-<body>
-    <nav>
-        <div class="nav-container nav-grid">
-            <div class="nav-left">
-                <h1 class="logo"><a href="../index.html"
-                        style="text-decoration: none; color: inherit;">danieldubinko.</a></h1>
-            </div>
-            <div class="nav-center">
-                <a href="../index.html">
-                    <img src="../assets/images/logo.png" alt="Logo" class="center-logo">
-                </a>
-            </div>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="../index.html#projects"
-                            style="text-decoration: none; color: var(--text-main); font-weight: bold;"><i
-                                class="fas fa-arrow-left"></i> Back to Projects</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="section project-page">
-        <div class="container">
-            <div class="project-content">
-                <h2>Mapping Rover for Indoor Air Quality Monitoring</h2>
-                <div class="project-meta">
-                    <p class="project-description">An autonomous mobile robot designed for indoor environmental monitoring. It utilizes ROS-based navigation, SLAM algorithms, and a custom 3D-printed chassis to traverse indoor spaces, capturing real-time CO₂ data and generating detailed spatial heat maps for air quality analysis.</p>
-                </div>
-                <a href="https://youtu.be/PA21PMSRJec" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch Rover Video
-                </a>
-                <img src="../assets/images/rover/group_pic_rover.jpeg" alt="CO2 Rover Team"
-                    style="width:75%; border-radius: 8px; display: block; margin: 0 auto 20px auto;">
-                <img src="../assets/images/rover/rover.jpeg" alt="Autonomous CO2 Rover"
-                    style="width:50%; border-radius: 8px; display: block; margin: 0 auto 20px auto;">
-
-                <h3>Rover Casing</h3>
-                <div style="display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px;">
-                    <img src="../assets/images/rover/rover_print.jpeg" alt="Rover Print 1"
-                        style="width: calc(33.333% - 10px); border-radius: 8px; object-fit: cover;">
-                    <img src="../assets/images/rover/rover_print_2.jpeg" alt="Rover Print 2"
-                        style="width: calc(33.333% - 10px); border-radius: 8px; object-fit: cover;">
-                    <img src="../assets/images/rover/rover_print_3.jpeg" alt="Rover Print 3"
-                        style="width: calc(33.333% - 10px); border-radius: 8px; object-fit: cover;">
-                </div>
-                <h3>System Architecture</h3>
-
-                <h4>Controller Integration</h4>
-                <img src="../assets/images/rover/controller_flow.png" alt="Controller Flow Chart"
-                    style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    System logic for the ROS-based rover control using a Logitech F710 Controller and Dead-Man's Switch.
-                </p>
-
-                <h4>CO₂ Sensor Data Flow</h4>
-                <img src="../assets/images/rover/co2_flow.png" alt="CO2 Data Flow Chart"
-                    style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    Data pipeline detailing how CO₂ concentration readings are processed, published to ROS topics, and
-                    synchronized for heatmap generation.
-                </p>
-
-                <h3>Heat Map with Slam Generation</h3>
-                <div style="display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px;">
-                    <img src="../assets/images/rover/green_map.png" alt="Safe CO2 Levels Map"
-                        style="width: calc(50% - 7.5px); border-radius: 8px;">
-                    <img src="../assets/images/rover/red_map.png" alt="Dangerous CO2 Levels Map"
-                        style="width: calc(50% - 7.5px); border-radius: 8px;">
-                </div>
-
-            </div>
-        </div>
-    </section>
-</body>
-
+<body><div class="glow"></div><div class="wrap">
+<header><a class="logo" href="../index.html">daniel<span>.</span></a><nav><a href="../index.html">Home</a><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#life">Life</a></nav><a class="btn" href="#contact">Say hello</a></header>
+<main>
+<a class="back" href="../index.html#projects">← All projects</a>
+<section class="top has-cover"><div><span class="kicker">Robotics · Mapping</span><h1>Mapping Rover for Indoor Air Quality Monitoring</h1>
+<p class="lead">An autonomous mobile robot designed for indoor environmental monitoring. It utilizes ROS-based navigation, SLAM algorithms, and a custom 3D-printed chassis to traverse indoor spaces, capturing real-time CO₂ data and generating detailed spatial heat maps for air quality analysis.</p>
+<div class="links"><a href="https://youtu.be/PA21PMSRJec" target="_blank" rel="noopener">Watch Rover Video</a></div>
+<div class="chips"><a href="#rover-casing">Rover Casing</a><a href="#system-architecture">System Architecture</a><a href="#heat-map-with-slam-generation">Heat Map with Slam Generation</a></div>
+</div><figure class="cover"><a class="frame" href="../assets/site/projects/rover.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/rover.jpg" alt="Autonomous CO2 Rover" width="1800" height="1350"></a></figure></section>
+<section class="block"><div class="pics one"><figure><a class="frame" href="../assets/site/projects/group_pic_rover.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/group_pic_rover.jpg" alt="CO2 Rover Team" width="1800" height="1350" loading="lazy"></a></figure></div></section>
+<section class="block split" id="rover-casing"><div class="words"><h2>Rover Casing</h2></div><div class="pics"><figure><a class="frame" href="../assets/site/projects/rover_print.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/rover_print.jpg" alt="Rover Print 1" width="1800" height="1350" loading="lazy"></a></figure><figure><a class="frame" href="../assets/site/projects/rover_print_2.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/rover_print_2.jpg" alt="Rover Print 2" width="1800" height="1350" loading="lazy"></a></figure><figure><a class="frame" href="../assets/site/projects/rover_print_3.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/rover_print_3.jpg" alt="Rover Print 3" width="1800" height="1350" loading="lazy"></a></figure></div></section>
+<section class="block split" id="system-architecture"><div class="words"><h2>System Architecture</h2></div><div class="pics"><figure><h3>Controller Integration</h3><a class="frame" href="../assets/site/projects/controller_flow.jpg" target="_blank" rel="noopener"><img src="../assets/site/projects/controller_flow.jpg" alt="Controller Flow Chart" width="1422" height="1424" loading="lazy"></a><figcaption>System logic for the ROS-based rover control using a Logitech F710 Controller and Dead-Man's Switch.</figcaption></figure><figure><h3>CO₂ Sensor Data Flow</h3><a class="frame" href="../assets/site/projects/co2_flow.png" target="_blank" rel="noopener"><img src="../assets/site/projects/co2_flow.png" alt="CO2 Data Flow Chart" width="1071" height="542" loading="lazy"></a><figcaption>Data pipeline detailing how CO₂ concentration readings are processed, published to ROS topics, and synchronized for heatmap generation.</figcaption></figure></div></section>
+<section class="block split" id="heat-map-with-slam-generation"><div class="words"><h2>Heat Map with Slam Generation</h2></div><div class="pics"><figure><a class="frame" href="../assets/site/projects/green_map.png" target="_blank" rel="noopener"><img src="../assets/site/projects/green_map.png" alt="Safe CO2 Levels Map" width="1214" height="1202" loading="lazy"></a></figure><figure><a class="frame" href="../assets/site/projects/red_map.png" target="_blank" rel="noopener"><img src="../assets/site/projects/red_map.png" alt="Dangerous CO2 Levels Map" width="1188" height="1172" loading="lazy"></a></figure></div></section>
+<a class="next" href="loader.html">Next project<b>Automatic loader →</b></a>
+</main>
+<h2 id="contact">Say hello</h2>
+<div class="contact"><a href="mailto:daniel.dubinko@gmail.com"><b>Email</b><span>daniel.dubinko@gmail.com</span></a><a href="https://www.linkedin.com/in/danieldubinko/" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/danieldubinko</span></a><a href="https://github.com/dannydubinko" target="_blank" rel="noopener"><b>GitHub</b><span>dannydubinko</span></a><a href="../assets/docs/resume.pdf" target="_blank" rel="noopener"><b>Resume</b><span>Open the PDF</span></a></div>
+<footer><span>© Daniel Dubinko</span></footer>
+</div></body>
 </html>

@@ -201,6 +201,23 @@ h1{font-size:clamp(72px,6.4vw,124px)}
 .panel{grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:5vw}
 }
 @media(min-width:1500px){nav{font-size:16px;gap:40px}.part p,.reach p{font-size:17px}.part b,.reach b{font-size:23px}}
+/* Life: rows of covers you scroll left and right */
+.shelfrow{margin:0 0 44px}.shelfrow h2{margin:0 0 6px;font-size:clamp(24px,2.4vw,36px)}
+.rail{position:relative}
+.row{display:flex;gap:clamp(12px,1.2vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 6px;margin:0 -4px;scroll-padding:0 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card2{flex:0 0 clamp(128px,13vw,230px);margin:0;scroll-snap-align:start;min-width:0}
+.art{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 45%,var(--bg)),var(--card));box-shadow:0 22px 34px -22px #000;transition:transform .2s,box-shadow .2s}
+.card2:hover .art{transform:translateY(-6px) scale(1.03);box-shadow:0 30px 40px -22px color-mix(in srgb,var(--ac) 70%,#000)}
+.art span{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;font-weight:600}
+.art img{position:relative;width:100%;height:100%;object-fit:cover}
+.art em{position:absolute;left:8px;top:8px;padding:3px 10px;border-radius:999px;background:var(--ac);color:var(--bg);font:700 11px/1.6 Sora,system-ui,sans-serif}
+.card2 figcaption{margin-top:10px;font-size:14px;line-height:1.35}.card2 figcaption b{display:block;font-weight:600}.card2 figcaption small{display:block;font-size:12px;color:var(--mu)}
+.arrow{position:absolute;top:14px;bottom:52px;z-index:3;width:46px;border:0;cursor:pointer;color:#fff;font-size:34px;background:rgba(20,18,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px}
+.arrow:hover{background:color-mix(in srgb,var(--ac) 80%,transparent)}.arrow.prev{left:0}.arrow.next2{right:0}
+@media(hover:none){.arrow{display:none}}
+.bare .arrow{bottom:6px}
+.note{color:var(--mu);font-size:clamp(15px,1.2vw,19px);max-width:60ch;margin:-6px 0 30px}
 </style></head><body><div class="glow"></div><div class="wrap" id="app"></div>
 <script>const IMG = 'assets/images/';
 window.SITE = {
@@ -257,10 +274,11 @@ function pic(k,mode){
   return `<div class="fan fill ${s.poster?'posters':''}">${s.items.slice(0,3).map((c,i)=>`<i style="--r:${(i-1)*6}deg;background:linear-gradient(160deg,${c.c1},${c.c2})"></i>`).join('')}</div>`;
 }
 const PHOTO='assets/site/d742c8f21e14.jpg';
-const HELLO=['Hi, I’m Daniel.','I am curious about robotics, app development, learning and note taking.','Off the clock I’m on skis, on the golf course, or hyperfixating on a random new hobby.'];
+const HELLO=['Hi, I’m Daniel.','I am curious about robotics, app development, learning and note taking.','Off the clock I’m on skis, on the golf course, listening to music or watching anime.'];
 </script>
 <script>
-const SHOW_LIFE=false; // build_home.py turns this on for home-dev.html only
+const SHOW_LIFE=true;
+const SHOW_AI=false; // the AI workflow draft; build_home.py turns this on for home-dev.html only
 const APPS=[{n:'Sparrow',img:'<img src="assets/site/00b88e918d38.png" alt="Sparrow Notes icon">',m:'iPhone · iPad · Mac',soon:'Coming to beta soon'},{n:'Stride',img:'<img src="assets/site/3e3fd248e72e.png" alt="Stride icon">',m:'iPhone · Mac',soon:'Coming soon'},{n:'Mac Throttle',img:'<img src="assets/site/a2ac7cf48c70.svg" alt="Mac Throttle icon">',m:'Mac · Open source'},{n:'Progress',img:'<img src="assets/site/8c5f2fa27d5b.svg" alt="Progress icon">',m:'Mac'}];
 const ext='target="_blank" rel="noopener"';
 
@@ -278,17 +296,80 @@ const REST=[['flipwalker','FlipWalker'],['qkrt','Queen’s Knights'],['petfeeder
 function panel(i){const it=S.robotics.items[i+1],file=REST[i][0];
  return `<div class="pv">${it.img?`<img src="${it.img}" alt="">`:'<div class="quote fill">VR · Robotic arms · Human–robot interaction</div>'}</div><div><span class="kicker">${it.meta}</span><h4>${it.title}</h4><p>${it.text}</p><div class="tags">${it.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="links"><a href="projects/${file}.html" ${ext}>Read more</a></div></div>`}
 
-// Life: favourites first, then one scroll per topic
-const item=(k,i)=>S[k].items[i], meta=(k,i)=>item(k,i).meta.replace('SAMPLE · ','');
-const when=(k,i)=>`<span class="when">${S[k].label} · ${meta(k,i)}</span>`;
-function moment(k,i,n,extra=''){const it=item(k,i),t=S[k].type;
- if(t==='photos')return `<article class="${['wide','lean','lean right'][n%3]}"><div class="shot"><div class="ph ph-${S[k].ph}"></div></div>${when(k,i)}<h4>${it.title}</h4><p>${it.text}</p>${extra}</article>`;
- if(t==='covers')return `<article class="thing ${n%2?'flipped':''}"><i style="background:linear-gradient(160deg,${it.c1},${it.c2})"></i><div>${when(k,i)}<h4>${it.title}</h4><p>A line about why it stuck goes here.</p>${extra}</div></article>`;
- return `<article class="said"><blockquote>“${it.text}”</blockquote><span class="when">${it.title} · ${meta(k,i)}</span>${extra}</article>`}
-const FAVES=[['skiing',2],['books',0],['golf',1],['shows',1],['thoughts',0]];
-const feed=tab=>tab==='faves'
- ?FAVES.map(([k,i],n)=>moment(k,i,n,`<button class="more" data-tab="${k}">See all ${S[k].label.toLowerCase()} →</button>`)).join('')
- :S[tab].items.map((_,i)=>moment(tab,i,i)).join('');
+// Life: what I read and watch. build_site.py leaves the lists out while the tab is not posted
+/*LIFE*/
+// title, line under it, badge, cover picture
+const LIFE={
+ books:[
+  ["The Will of the Many", "James Islington", "Reading now", "https://covers.openlibrary.org/b/isbn/9781982141172-L.jpg"],
+  ["Red Rising", "Pierce Brown", "", "https://covers.openlibrary.org/b/isbn/9780345539809-L.jpg"],
+  ["Golden Son", "Pierce Brown", "", "https://covers.openlibrary.org/b/id/8454351-L.jpg"],
+  ["Project Hail Mary", "Andy Weir", "", "https://covers.openlibrary.org/b/id/11200092-L.jpg"],
+  ["The Hitchhiker’s Guide to the Galaxy", "Douglas Adams", "", "https://covers.openlibrary.org/b/isbn/9781400052929-L.jpg"]],
+ next:[
+  ["Dungeon Crawler Carl", "Matt Dinniman", "", "https://covers.openlibrary.org/b/isbn/9780593820247-L.jpg"],
+  ["1984", "George Orwell", "Maybe", "https://covers.openlibrary.org/b/isbn/9780141036144-L.jpg"]],
+ anime:[
+  ["One Piece", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg"],
+  ["Naruto", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg"],
+  ["Hunter × Hunter", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png"],
+  ["One Punch Man", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21087-B5DHjqZ3kW4b.jpg"],
+  ["Mashle", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-XxVf22Le6C8o.png"],
+  ["Witch Hat Atelier", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx147105-rwOX8qyUy8gV.jpg"],
+  ["Solo Leveling", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png"],
+  ["Blue Period", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128705-LqIWVpiwDlDc.jpg"],
+  ["Your Lie in April", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20665-TLgkL8T8IRFd.png"],
+  ["Look Back", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx174788-9LsUnn0oEppv.jpg"],
+  ["Studio Ghibli films", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg"],
+  ["Chainsaw Man", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png"],
+  ["Kagurabachi", "", "", "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx169355-5pqzh1Wb4NOQ.png"],
+  ["Demon Slayer", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"],
+  ["Haikyu!!", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-ooZUyBe4ptp9.png"],
+  ["Rising Impact", "", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171115-IApjErPwc7oV.jpg"],
+  ["Beyblade: Metal Masters", "By far the best", "", "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8410-fXa60HqVggen.png"]],
+ movies:[
+  ["Fantastic Mr. Fox", "", "All-time favourite", "https://upload.wikimedia.org/wikipedia/en/a/af/Fantastic_mr_fox.jpg"],
+  ["Dune: Part One", "", "", "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg"],
+  ["Dune: Part Two", "", "", "https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg"],
+  ["Dune: Part Three", "", "", "https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg"],
+  ["Isle of Dogs", "", "", "https://upload.wikimedia.org/wikipedia/en/2/23/IsleOfDogsFirstLook.jpg"],
+  ["Arrival", "", "", "https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg"],
+  ["Perfect Days", "", "", "https://upload.wikimedia.org/wikipedia/en/c/c9/Perfect_Days_poster.jpg"],
+  ["Call Me by Your Name", "", "", "https://upload.wikimedia.org/wikipedia/en/c/c9/CallMeByYourName2017.png"],
+  ["Footloose", "The 2011 one", "", "https://upload.wikimedia.org/wikipedia/en/e/ed/Footloose2011Poster.jpg"],
+  ["Harry Potter", "All of them", "", "https://upload.wikimedia.org/wikipedia/en/d/df/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2.jpg"],
+  ["Twilight", "The series", "", "https://upload.wikimedia.org/wikipedia/en/b/b6/Twilight_%282008_film%29_poster.jpg"],
+  ["Midsommar", "", "", "https://upload.wikimedia.org/wikipedia/en/4/47/Midsommar_%282019_film_poster%29.png"],
+  ["The Grand Budapest Hotel", "", "", "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Grand_Budapest_Hotel.png"],
+  ["Everything Everywhere All at Once", "", "", "https://upload.wikimedia.org/wikipedia/en/1/1e/Everything_Everywhere_All_at_Once.jpg"],
+  ["Whiplash", "", "", "https://upload.wikimedia.org/wikipedia/en/0/01/Whiplash_poster.jpg"],
+  ["Dead Poets Society", "", "", "https://upload.wikimedia.org/wikipedia/en/8/86/Dead_poets_society.png"],
+  ["Fight Club", "", "", "https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg"],
+  ["Inception", "", "", "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg"],
+  ["Spider-Man: Into the Spider-Verse", "", "", "https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png"],
+  ["Spider-Man: Across the Spider-Verse", "", "", "https://upload.wikimedia.org/wikipedia/en/b/b4/Spider-Man-_Across_the_Spider-Verse_poster.jpg"],
+  ["Project Hail Mary", "", "", "https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg"],
+  ["Pulp Fiction", "", "", "https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg"],
+  ["Django Unchained", "", "", "https://upload.wikimedia.org/wikipedia/en/8/8b/Django_Unchained_Poster.jpg"],
+  ["Kill Bill: Vol. 1", "", "", "https://upload.wikimedia.org/wikipedia/en/2/2c/Kill_Bill_Volume_1.png"],
+  ["The Shawshank Redemption", "", "", "https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg"],
+  ["Good Will Hunting", "", "", "https://upload.wikimedia.org/wikipedia/en/5/52/Good_Will_Hunting.png"],
+  ["The Green Mile", "", "", "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Green_Mile_%28movie_poster%29.jpg"],
+  ["Coraline", "", "", "https://upload.wikimedia.org/wikipedia/en/3/36/Coraline_poster.jpg"],
+  ["About Time", "", "", "https://upload.wikimedia.org/wikipedia/en/7/7c/About_Time_%282013_film%29_Poster.jpg"],
+  ["Baby Driver", "", "", "https://upload.wikimedia.org/wikipedia/en/8/8e/Baby_Driver_poster.jpg"],
+  ["Oppenheimer", "", "", "https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_%28film%29.jpg"],
+  ["Back to the Future", "", "", "https://upload.wikimedia.org/wikipedia/en/d/d2/Back_to_the_Future.jpg"],
+  ["Akira", "", "", "https://upload.wikimedia.org/wikipedia/en/5/5d/AKIRA_%281988_poster%29.jpg"],
+  ["Kin-dza-dza!", "", "", "https://upload.wikimedia.org/wikipedia/en/0/00/Kin-dza-dza-VHS.jpg"],
+  ["mid90s", "", "", "https://upload.wikimedia.org/wikipedia/en/2/27/Mid90s_%282018_movie_poster%29.png"]]
+};
+/*END LIFE*/
+const card=([t,sub,badge,src],bare)=>`<figure class="card2"><div class="art"><span>${t}</span>${src?`<img src="${src}" alt="Cover of ${t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${badge?`<em>${badge}</em>`:''}</div>${bare?'':`<figcaption><b>${t}</b>${sub?`<small>${sub}</small>`:''}</figcaption>`}</figure>`;
+const row=(title,list,bare)=>`<section class="shelfrow${bare?' bare':''}"><h2>${title}</h2><div class="rail"><button class="arrow prev" data-slide="-1" aria-label="Scroll ${title} left" hidden>‹</button><div class="row">${list.map(x=>card(x,bare)).join('')}</div><button class="arrow next2" data-slide="1" aria-label="Scroll ${title} right">›</button></div></section>`;
+const lifePage=()=>`<h1 class="title">Life</h1><p class="note">I’ve read and watched a lot more than this, I just can’t remember it all. I’ll keep adding.</p>${row('Books',LIFE.books,true)}${row('Up next',LIFE.next,true)}${row('Anime and manga',LIFE.anime)}${row('Movies',LIFE.movies)}`;
+// an arrow shows only when there is more to see on its side
+function arrows(){app.querySelectorAll('.rail').forEach(r=>{const l=r.querySelector('.row');r.querySelector('.prev').hidden=l.scrollLeft<8;r.querySelector('.next2').hidden=l.scrollLeft+l.clientWidth>l.scrollWidth-8})}
 // the public apps. On the home page: no bullet points, a link to Projects instead
 // GitHub activity. CONTRIB is the copy put in by build_home.py; the page then asks for the newest file
 const CONTRIB={"total":914,"days":[["2025-12-21",0,0],["2025-12-22",0,0],["2025-12-23",0,0],["2025-12-24",0,0],["2025-12-25",0,0],["2025-12-26",0,0],["2025-12-27",0,0],["2025-12-28",0,0],["2025-12-29",0,0],["2025-12-30",0,0],["2025-12-31",0,0],["2026-01-01",0,0],["2026-01-02",0,0],["2026-01-03",0,0],["2026-01-04",0,0],["2026-01-05",0,0],["2026-01-06",0,0],["2026-01-07",0,0],["2026-01-08",0,0],["2026-01-09",0,0],["2026-01-10",0,0],["2026-01-11",0,0],["2026-01-12",0,0],["2026-01-13",0,0],["2026-01-14",0,0],["2026-01-15",0,0],["2026-01-16",0,0],["2026-01-17",0,0],["2026-01-18",0,0],["2026-01-19",0,0],["2026-01-20",0,0],["2026-01-21",0,0],["2026-01-22",0,0],["2026-01-23",1,1],["2026-01-24",0,0],["2026-01-25",0,0],["2026-01-26",0,0],["2026-01-27",0,0],["2026-01-28",0,0],["2026-01-29",0,0],["2026-01-30",0,0],["2026-01-31",3,1],["2026-02-01",1,1],["2026-02-02",0,0],["2026-02-03",0,0],["2026-02-04",0,0],["2026-02-05",0,0],["2026-02-06",3,1],["2026-02-07",0,0],["2026-02-08",2,1],["2026-02-09",10,1],["2026-02-10",3,1],["2026-02-11",11,1],["2026-02-12",1,1],["2026-02-13",1,1],["2026-02-14",0,0],["2026-02-15",0,0],["2026-02-16",0,0],["2026-02-17",0,0],["2026-02-18",0,0],["2026-02-19",0,0],["2026-02-20",0,0],["2026-02-21",0,0],["2026-02-22",0,0],["2026-02-23",0,0],["2026-02-24",0,0],["2026-02-25",0,0],["2026-02-26",14,1],["2026-02-27",0,0],["2026-02-28",0,0],["2026-03-01",0,0],["2026-03-02",2,1],["2026-03-03",8,1],["2026-03-04",1,1],["2026-03-05",0,0],["2026-03-06",5,1],["2026-03-07",6,1],["2026-03-08",0,0],["2026-03-09",2,1],["2026-03-10",3,1],["2026-03-11",0,0],["2026-03-12",0,0],["2026-03-13",0,0],["2026-03-14",0,0],["2026-03-15",0,0],["2026-03-16",2,1],["2026-03-17",0,0],["2026-03-18",3,1],["2026-03-19",0,0],["2026-03-20",0,0],["2026-03-21",0,0],["2026-03-22",0,0],["2026-03-23",0,0],["2026-03-24",0,0],["2026-03-25",0,0],["2026-03-26",0,0],["2026-03-27",0,0],["2026-03-28",0,0],["2026-03-29",0,0],["2026-03-30",3,1],["2026-03-31",0,0],["2026-04-01",0,0],["2026-04-02",1,1],["2026-04-03",0,0],["2026-04-04",0,0],["2026-04-05",0,0],["2026-04-06",0,0],["2026-04-07",0,0],["2026-04-08",0,0],["2026-04-09",0,0],["2026-04-10",0,0],["2026-04-11",0,0],["2026-04-12",0,0],["2026-04-13",0,0],["2026-04-14",0,0],["2026-04-15",0,0],["2026-04-16",0,0],["2026-04-17",0,0],["2026-04-18",1,1],["2026-04-19",4,1],["2026-04-20",0,0],["2026-04-21",0,0],["2026-04-22",3,1],["2026-04-23",0,0],["2026-04-24",0,0],["2026-04-25",0,0],["2026-04-26",0,0],["2026-04-27",0,0],["2026-04-28",0,0],["2026-04-29",0,0],["2026-04-30",0,0],["2026-05-01",0,0],["2026-05-02",0,0],["2026-05-03",0,0],["2026-05-04",0,0],["2026-05-05",0,0],["2026-05-06",0,0],["2026-05-07",0,0],["2026-05-08",0,0],["2026-05-09",0,0],["2026-05-10",0,0],["2026-05-11",0,0],["2026-05-12",0,0],["2026-05-13",0,0],["2026-05-14",0,0],["2026-05-15",0,0],["2026-05-16",0,0],["2026-05-17",0,0],["2026-05-18",0,0],["2026-05-19",0,0],["2026-05-20",0,0],["2026-05-21",0,0],["2026-05-22",0,0],["2026-05-23",0,0],["2026-05-24",0,0],["2026-05-25",0,0],["2026-05-26",0,0],["2026-05-27",0,0],["2026-05-28",0,0],["2026-05-29",0,0],["2026-05-30",0,0],["2026-05-31",0,0],["2026-06-01",0,0],["2026-06-02",0,0],["2026-06-03",0,0],["2026-06-04",0,0],["2026-06-05",0,0],["2026-06-06",0,0],["2026-06-07",0,0],["2026-06-08",0,0],["2026-06-09",0,0],["2026-06-10",0,0],["2026-06-11",0,0],["2026-06-12",0,0],["2026-06-13",0,0],["2026-06-14",0,0],["2026-06-15",0,0],["2026-06-16",0,0],["2026-06-17",0,0],["2026-06-18",0,0],["2026-06-19",0,0],["2026-06-20",0,0],["2026-06-21",0,0],["2026-06-22",0,0],["2026-06-23",0,0],["2026-06-24",0,0],["2026-06-25",0,0],["2026-06-26",0,0],["2026-06-27",0,0],["2026-06-28",0,0],["2026-06-29",12,1],["2026-06-30",0,0],["2026-07-01",0,0],["2026-07-02",0,0],["2026-07-03",0,0],["2026-07-04",0,0],["2026-07-05",2,1],["2026-07-06",3,1],["2026-07-07",0,0],["2026-07-08",0,0],["2026-07-09",0,0],["2026-07-10",0,0],["2026-07-11",0,0],["2026-07-12",0,0],["2026-07-13",0,0],["2026-07-14",0,0],["2026-07-15",0,0],["2026-07-16",0,0],["2026-07-17",0,0],["2026-07-18",0,0],["2026-07-19",0,0],["2026-07-20",0,0],["2026-07-21",0,0],["2026-07-22",1,1],["2026-07-23",0,0],["2026-07-24",0,0],["2026-07-25",0,0],["2026-07-26",0,0],["2026-07-27",0,0],["2026-07-28",0,0],["2026-07-29",0,0],["2026-07-30",0,0],["2026-07-31",2,1],["2026-08-01",0,0],["2026-08-02",0,0],["2026-08-03",0,0],["2026-08-04",0,0],["2026-08-05",1,1],["2026-08-06",0,0],["2026-08-07",0,0],["2026-08-08",0,0],["2026-08-09",0,0],["2026-08-10",0,0],["2026-08-11",0,0],["2026-08-12",0,0],["2026-08-13",2,1],["2026-08-14",2,1],["2026-08-15",0,0],["2026-08-16",0,0],["2026-08-17",4,1],["2026-08-18",0,0],["2026-08-19",0,0],["2026-08-20",0,0],["2026-08-21",0,0],["2026-08-22",0,0],["2026-08-23",0,0],["2026-08-24",0,0],["2026-08-25",0,0],["2026-08-26",0,0],["2026-08-27",0,0],["2026-08-28",0,0],["2026-08-29",0,0],["2026-08-30",0,0],["2026-08-31",0,0],["2026-09-01",0,0],["2026-09-02",0,0],["2026-09-03",3,1],["2026-09-04",0,0],["2026-09-05",0,0],["2026-09-06",0,0],["2026-09-07",0,0],["2026-09-08",0,0],["2026-09-09",2,1],["2026-09-10",8,1],["2026-09-11",9,1],["2026-09-12",1,1],["2026-09-13",1,1],["2026-09-14",5,1],["2026-09-15",17,1],["2026-09-16",21,1],["2026-09-17",0,0],["2026-09-18",0,0],["2026-09-19",0,0],["2026-09-20",0,0],["2026-09-21",0,0],["2026-09-22",0,0],["2026-09-23",2,1],["2026-09-24",1,1],["2026-09-25",0,0],["2026-09-26",0,0],["2026-09-27",1,1],["2026-09-28",1,1],["2026-09-29",0,0],["2026-09-30",0,0],["2026-10-01",0,0],["2026-10-02",0,0],["2026-10-03",0,0],["2026-10-04",1,1],["2026-10-05",0,0],["2026-10-06",0,0],["2026-10-07",0,0],["2026-10-08",0,0],["2026-10-09",0,0],["2026-10-10",0,0],["2026-10-11",0,0],["2026-10-12",0,0],["2026-10-13",0,0],["2026-10-14",0,0],["2026-10-15",0,0],["2026-10-16",0,0],["2026-10-17",0,0],["2026-10-18",0,0],["2026-10-19",0,0],["2026-10-20",0,0],["2026-10-21",0,0],["2026-10-22",0,0],["2026-10-23",26,2],["2026-10-24",7,1],["2026-10-25",7,1],["2026-10-26",15,1],["2026-10-27",10,1],["2026-10-28",0,0],["2026-10-29",7,1],["2026-10-30",0,0],["2026-10-31",11,1],["2026-11-01",40,2],["2026-11-02",10,1],["2026-11-03",10,1],["2026-11-04",32,2],["2026-11-05",2,1],["2026-11-06",8,1],["2026-11-07",2,1],["2026-11-08",11,1],["2026-11-09",27,2],["2026-11-10",10,1],["2026-11-11",7,1],["2026-11-12",3,1],["2026-11-13",2,1],["2026-11-14",6,1],["2026-11-15",11,1],["2026-11-16",13,1],["2026-11-17",1,1],["2026-11-18",1,1],["2026-11-19",10,1],["2026-11-20",12,1],["2026-11-21",5,1],["2026-11-22",22,1],["2026-11-23",14,1],["2026-11-24",23,2],["2026-11-25",42,2],["2026-11-26",23,2],["2026-11-27",17,1],["2026-11-28",13,1],["2026-11-29",28,2],["2026-11-30",2,1],["2026-12-01",13,1],["2026-12-02",10,1],["2026-12-03",5,1],["2026-12-04",8,1],["2026-12-05",2,1],["2026-12-06",4,1],["2026-12-07",7,1],["2026-12-08",6,1],["2026-12-09",3,1],["2026-12-10",15,1],["2026-12-11",2,1],["2026-12-12",9,1],["2026-12-13",89,4],["2026-12-14",40,2],["2026-12-15",9,1],["2026-12-16",4,1],["2026-12-17",0,0],["2026-12-18",0,0],["2026-12-19",0,0],["2026-12-20",0,0],["2026-12-21",0,0],["2026-12-22",0,0],["2026-12-23",2,1]]};
@@ -333,7 +414,7 @@ ${teasers()}
 <div class="story"><img src="assets/site/f7147d1db86e.jpg" alt="Daniel"><div>
 <div class="part"><b>My story</b><p>I’m a person who likes to build and learn, and to create tools that make my life easier.</p><p>My background is in Mechatronics and Robotics Engineering from Queen’s University.</p><p>I recently got into Swift and building with AI. As I go further into it, I’m enjoying learning more about AI and system design, and also their limitations.</p><p>I’m excited about robotics and AI, and I want to learn more about how the two fit together.</p></div>
 <div class="part"><b>How I see things</b><p>I learn best by making something.</p><p>I like using AI to build and prototype ideas quickly. The more I use it, the more I see its limitations, and that makes me want to learn more and dive deeper into the subject.</p></div>
-<div class="part"><b>Right now</b><p>I’m getting Sparrow Notes ready for beta and building tools that make working with Claude easier. Off the clock I’m on skis, on the golf course, or deep into a new hobby.</p></div>
+<div class="part"><b>Right now</b><p>I’m getting Sparrow Notes ready for beta and building tools that make working with Claude easier. Off the clock I’m on skis, on the golf course, listening to music or watching anime.</p></div>
 <div class="reach"><b>Get in touch</b><p>If you’d like to talk, or have advice on any of these topics, please reach out. I’d like to hear what you find interesting and useful.</p><a class="btn" data-hello>Say hello</a></div>
 <a class="cv" href="assets/docs/resume.pdf" ${ext}>Looking for my work history? Read my resume →</a>
 </div></div>
@@ -345,22 +426,22 @@ ${appSections(false)}
 ${capstone()}
 <h3 class="group">More robotics</h3><div class="tabs" id="rtabs">${REST.map((r,i)=>`<button data-i="${i}">${r[1]}</button>`).join('')}</div><div class="panel" id="rpanel"></div>
 ${teasers('p-apps')}
-${SHOW_LIFE?`<h3 class="group" id="p-ai">My AI workflow</h3><div class="write"><b>How I work with AI</b><span>Your words go here.</span></div>`:''}
+${SHOW_AI?`<h3 class="group" id="p-ai">My AI workflow</h3><div class="write"><b>How I work with AI</b><span>Your words go here.</span></div>`:''}
 </main>
-${SHOW_LIFE?`<main data-page="life" hidden><h1 class="title">Life</h1><div class="tabs lifetabs">${['faves',...L].map(k=>`<button data-tab="${k}">${k==='faves'?'Favourites':S[k].label}</button>`).join('')}</div><div class="feed js-reveal" id="feed"></div></main>`:''}
+${SHOW_LIFE?`<main data-page="life" hidden>${lifePage()}</main>`:''}
 <h2 id="contact">Say hello</h2>
 <div class="contact"><a href="mailto:daniel.dubinko@gmail.com"><b>Email</b><span>daniel.dubinko@gmail.com</span></a><a href="https://www.linkedin.com/in/danieldubinko/" ${ext}><b>LinkedIn</b><span>in/danieldubinko</span></a><a href="https://github.com/dannydubinko" ${ext}><b>GitHub</b><span>dannydubinko</span></a><a href="assets/docs/resume.pdf" ${ext}><b>Resume</b><span>Open the PDF</span></a></div>
 <footer><span>© Daniel Dubinko</span></footer>`;
 const app=document.getElementById('app');
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
 function robot(i){app.querySelectorAll('#rtabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));document.getElementById('rpanel').innerHTML=panel(i)}
-function life(tab){app.querySelectorAll('.lifetabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));const f=document.getElementById('feed');f.innerHTML=feed(tab);[...f.children].forEach(el=>seen.observe(el))}
-function go(page,sec){try{history.replaceState(null,'',page==='home'?location.pathname:'#'+page)}catch(e){}app.querySelectorAll('main').forEach(m=>m.hidden=m.dataset.page!==page);app.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.to===page));if(page==='life')life('faves');window.scrollTo({top:0,behavior:'instant'});if(sec&&sec!=='apps')document.getElementById('p-'+sec).scrollIntoView({behavior:'instant'})}
-app.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),r=e.target.closest('#rtabs button'),a=e.target.closest('[data-to]');
- if(t){life(t.dataset.tab);const m=app.querySelector('main[data-page=life]');window.scrollTo({top:Math.min(scrollY,m.querySelector('.title').offsetTop+m.querySelector('.title').offsetHeight),behavior:'instant'})}
- else if(r)robot(+r.dataset.i);else if(a)go(a.dataset.to,a.dataset.sec);else if(e.target.closest('[data-hello]'))document.getElementById('contact').scrollIntoView({behavior:'smooth'})});
+function go(page,sec){setTimeout(arrows,60);try{history.replaceState(null,'',page==='home'?location.pathname:'#'+page)}catch(e){}app.querySelectorAll('main').forEach(m=>m.hidden=m.dataset.page!==page);app.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.to===page));window.scrollTo({top:0,behavior:'instant'});if(sec&&sec!=='apps')document.getElementById('p-'+sec).scrollIntoView({behavior:'instant'})}
+app.addEventListener('click',e=>{const slide=e.target.closest('[data-slide]');if(slide){const l=slide.parentNode.querySelector('.row');l.scrollBy({left:+slide.dataset.slide*l.clientWidth*.8,behavior:'smooth'});return}
+ const r=e.target.closest('#rtabs button'),a=e.target.closest('[data-to]');
+ if(r)robot(+r.dataset.i);else if(a)go(a.dataset.to,a.dataset.sec);else if(e.target.closest('[data-hello]'))document.getElementById('contact').scrollIntoView({behavior:'smooth'})});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('sq'))e.target.click()});
 robot(0);
+app.querySelectorAll('.row').forEach(l=>l.addEventListener('scroll',arrows,{passive:true}));addEventListener('resize',arrows);
 const asked=location.hash.slice(1);
 go(PAGES.some(p=>p[0]===asked)?asked:'home');
 // the newest activity, when the site can reach the file (a GitHub Action writes it each day)

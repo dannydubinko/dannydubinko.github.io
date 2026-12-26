@@ -1,170 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlipWalker | Daniel Dubinko</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .project-page {
-            margin-top: 100px;
-        }
-
-        .project-content {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-        }
-
-        .project-content h2 {
-            margin-bottom: 20px;
-            font-size: 2.5rem;
-        }
-
-        .project-content h3 {
-            margin-top: 25px;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlipWalker | Daniel Dubinko</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='12' y='46' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23fff'%3Ed%3C/text%3E%3Ccircle cx='47' cy='42' r='6' fill='%23D97757'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/project.css">
 </head>
-
-<body>
-    <nav>
-        <div class="nav-container nav-grid">
-            <div class="nav-left">
-                <h1 class="logo"><a href="../index.html"
-                        style="text-decoration: none; color: inherit;">danieldubinko.</a></h1>
-            </div>
-            <div class="nav-center">
-                <a href="../index.html">
-                    <img src="../assets/images/logo.png" alt="Logo" class="center-logo">
-                </a>
-            </div>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="../index.html#projects"
-                            style="text-decoration: none; color: var(--text-main); font-weight: bold;"><i
-                                class="fas fa-arrow-left"></i> Back to Projects</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="section project-page">
-        <div class="container">
-            <div class="project-content">
-                <h2>Proprioceptive State Estimation for the Underactuated FlipWalker Robot</h2>
-                <a href="https://github.com/dannydubinko/flip-walker" target="_blank" class="btn-repo"
-                    style="margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fab fa-github"></i> View Repository
-                </a>
-
-
-                <div class="project-meta">
-                    <p class="project-description">Transitioning a Jacob's Ladder-inspired robot from open-loop manual
-                        control to closed-loop proprioceptive state and angle control.</p>
-                    <br>
-                    <h4 id="table-of-contents">Table of Contents</h4>
-                    <p style="margin-top: 10px; margin-bottom: 20px; font-weight: bold; font-size: 0.9em;">
-                        <a href="#overview" style="color: var(--text-muted); text-decoration: none;">Overview</a> &bull;
-                        <a href="#motivation" style="color: var(--text-muted); text-decoration: none;">Why It Was
-                            Built</a>
-                        &bull;
-                        <a href="#gallery" style="color: var(--text-muted); text-decoration: none;">System & Results</a>
-                    </p>
-                    <img src="../assets/images/flipwalker/flipwalker.png" alt="flipwalker"
-                        style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-
-                    <br>
-
-                </div>
-
-                <a href="https://youtu.be/cLnS-nGkOmo" target="_blank" class="btn-repo"
-                    style="margin-top: 15px; margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-play-circle"></i> Watch FlipWalker Video
-                </a>
-                <a href="../assets/docs/MECH_461_Final_Report_Dubinko.pdf" target="_blank" class="btn-repo"
-                    style="margin-bottom: 15px; display: inline-block; background-color: #f5f5f5; padding: 6px 10px; border-radius: 4px; font-size: 1.1em;">
-                    <i class="fas fa-file-pdf"></i> Download Research Paper
-                </a>
-
-
-                <br>
-
-
-                <h3 id="overview">Overview: From Open-Loop to Closed-Loop Control</h3>
-                <p>The FlipWalker is an underactuated bipedal robot that locomotes by cyclically flipping two
-                    interconnected body segments. Because the segments are joined by flexible cable linkages that
-                    intentionally pass through mechanical singularities, standard rigid-shaft encoders cannot be mounted
-                    at the joint. </p><br>
-                <p>Initially, the robot was controlled using open-loop, flat-ground servo actuation via manual and timed
-                    inputs. This approach lacked robustness, as the controller could not determine the relative angle
-                    between the parent and child segments. To solve this, a non-contact, magnetometer-based
-                    proprioceptive state-estimation pipeline was developed.</p><br>
-                <p>By tracking an embedded neodymium magnet in three-dimensional space using MLX90393 Hall-effect
-                    sensors, the relative joint angle is recovered using the <code>atan2</code> of the sensed field
-                    components. A seven-point look-up table (LUT) linearises the response, enabling a three-state
-                    finite-state machine to reliably control the gait and close the loop on the flipping cycle.</p>
-                <br>
-
-                <h3 id="motivation">Why It Was Built</h3>
-                <p>Navigation of unstructured and highly complex terrains remains a persistent challenge in mobile
-                    robotics. Traditional wheeled and tracked platforms excel on prepared surfaces but stall when
-                    confronted with sharp discontinuities or gaps that exceed their footprint.</p><br>
-                <p>The FlipWalker was built to traverse these various strange and challenging terrains. By trading joint
-                    count and actuator authority for mechanical ingenuity—inspired by the optical illusion of the
-                    Jacob’s Ladder toy—it propels itself exclusively by normal-force push-offs against the ground. The
-                    ultimate goal of this research is to enable autonomous swarms of these units to self-assemble into
-                    rigid bridges and traverse large gaps.</p>
-                <br>
-
-                <h3 id="gallery">System & Results</h3>
-                <p>Below are key diagrams highlighting the flexible joint mechanics, the gait state machine, and the
-                    look-up table (LUT) calibration used to achieve accurate angle control.</p>
-
-                <img src="../assets/images/flipwalker/jacobs_ladder_example_no_flipwalker.png" alt="Cable Joint Diagram"
-                    style="width:50%; display: block; margin: 0 auto 10px auto; border-radius: 8px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    A diagram illustrating the flexible cable linkages that join the two body segments, enabling the
-                    robot to cycle through mechanical singularities similarly to a Jacob's Ladder toy.
-                </p>
-
-                <img src="../assets/images/flipwalker/fig_state_diagram.png" alt="Gait State Machine"
-                    style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    The three-state finite-state machine used by the gait controller. The transitions are triggered by
-                    the magnetometer, which detects whether the child segment is behind, stacked on, or ahead of the
-                    parent segment.
-                </p>
-
-                <img src="../assets/images/flipwalker/fig_calibration.png" alt="LUT Calibration"
-                    style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    The seven-point Look-Up Table (LUT) calibration used to correct the non-linear response of the raw
-                    magnetometer readings into accurate physical joint angles.
-                </p>
-
-                <img src="../assets/images/flipwalker/fig_lut_overlay.png" alt="Raw atan2 vs LUT Output"
-                    style="width:100%; border-radius: 8px; margin-bottom: 10px;">
-                <p
-                    style="text-align: center; color: var(--text-muted); font-size: 0.9em; margin-bottom: 30px; padding: 0 10px;">
-                    A comparison showing the compressed raw <code>atan2</code> output alongside the final LUT-corrected
-                    angle, which successfully maps the readings across the full ±90&deg; mechanical sweep.
-                </p>
-
-
-            </div>
-        </div>
-    </section>
-</body>
-
+<body><div class="glow"></div><div class="wrap">
+<header><a class="logo" href="../index.html">daniel<span>.</span></a><nav><a href="../index.html">Home</a><a href="../index.html#about">About</a><a class="on" href="../index.html#projects">Projects</a><a href="../index.html#life">Life</a></nav><a class="btn" href="#contact">Say hello</a></header>
+<main>
+<a class="back" href="../index.html#projects">← All projects</a>
+<section class="top has-cover"><div><span class="kicker">Robotics · Research</span><h1>Proprioceptive State Estimation for the Underactuated FlipWalker Robot</h1>
+<p class="lead">Transitioning a Jacob's Ladder-inspired robot from open-loop manual control to closed-loop proprioceptive state and angle control.</p>
+<div class="links"><a href="https://github.com/dannydubinko/flip-walker" target="_blank" rel="noopener">View Repository</a><a href="https://youtu.be/cLnS-nGkOmo" target="_blank" rel="noopener">Watch FlipWalker Video</a><a href="../assets/docs/MECH_461_Final_Report_Dubinko.pdf" target="_blank" rel="noopener">Download Research Paper</a></div>
+<div class="chips"><a href="#overview">Overview: From Open-Loop to Closed-Loop Control</a><a href="#motivation">Why It Was Built</a><a href="#gallery">System &amp; Results</a></div>
+</div><figure class="cover"><a class="frame" href="../assets/site/projects/flipwalker.png" target="_blank" rel="noopener"><img src="../assets/site/projects/flipwalker.png" alt="flipwalker" width="848" height="390"></a></figure></section>
+<section class="block" id="overview"><div class="words"><h2>Overview: From Open-Loop to Closed-Loop Control</h2><p>The FlipWalker is an underactuated bipedal robot that locomotes by cyclically flipping two interconnected body segments. Because the segments are joined by flexible cable linkages that intentionally pass through mechanical singularities, standard rigid-shaft encoders cannot be mounted at the joint.</p><p>Initially, the robot was controlled using open-loop, flat-ground servo actuation via manual and timed inputs. This approach lacked robustness, as the controller could not determine the relative angle between the parent and child segments. To solve this, a non-contact, magnetometer-based proprioceptive state-estimation pipeline was developed.</p><p>By tracking an embedded neodymium magnet in three-dimensional space using MLX90393 Hall-effect sensors, the relative joint angle is recovered using the <code>atan2</code> of the sensed field components. A seven-point look-up table (LUT) linearises the response, enabling a three-state finite-state machine to reliably control the gait and close the loop on the flipping cycle.</p></div></section>
+<section class="block" id="motivation"><div class="words"><h2>Why It Was Built</h2><p>Navigation of unstructured and highly complex terrains remains a persistent challenge in mobile robotics. Traditional wheeled and tracked platforms excel on prepared surfaces but stall when confronted with sharp discontinuities or gaps that exceed their footprint.</p><p>The FlipWalker was built to traverse these various strange and challenging terrains. By trading joint count and actuator authority for mechanical ingenuity—inspired by the optical illusion of the Jacob’s Ladder toy—it propels itself exclusively by normal-force push-offs against the ground. The ultimate goal of this research is to enable autonomous swarms of these units to self-assemble into rigid bridges and traverse large gaps.</p></div></section>
+<section class="block split" id="gallery"><div class="words"><h2>System &amp; Results</h2><p>Below are key diagrams highlighting the flexible joint mechanics, the gait state machine, and the look-up table (LUT) calibration used to achieve accurate angle control.</p></div><div class="pics"><figure><a class="frame" href="../assets/site/projects/jacobs_ladder_example_no_flipwalker.png" target="_blank" rel="noopener"><img src="../assets/site/projects/jacobs_ladder_example_no_flipwalker.png" alt="Cable Joint Diagram" width="528" height="446" loading="lazy"></a><figcaption>A diagram illustrating the flexible cable linkages that join the two body segments, enabling the robot to cycle through mechanical singularities similarly to a Jacob's Ladder toy.</figcaption></figure><figure><a class="frame" href="../assets/site/projects/fig_state_diagram.png" target="_blank" rel="noopener"><img src="../assets/site/projects/fig_state_diagram.png" alt="Gait State Machine" width="1495" height="949" loading="lazy"></a><figcaption>The three-state finite-state machine used by the gait controller. The transitions are triggered by the magnetometer, which detects whether the child segment is behind, stacked on, or ahead of the parent segment.</figcaption></figure><figure><a class="frame" href="../assets/site/projects/fig_calibration.png" target="_blank" rel="noopener"><img src="../assets/site/projects/fig_calibration.png" alt="LUT Calibration" width="1471" height="942" loading="lazy"></a><figcaption>The seven-point Look-Up Table (LUT) calibration used to correct the non-linear response of the raw magnetometer readings into accurate physical joint angles.</figcaption></figure><figure><a class="frame" href="../assets/site/projects/fig_lut_overlay.png" target="_blank" rel="noopener"><img src="../assets/site/projects/fig_lut_overlay.png" alt="Raw atan2 vs LUT Output" width="1469" height="983" loading="lazy"></a><figcaption>A comparison showing the compressed raw <code>atan2</code> output alongside the final LUT-corrected angle, which successfully maps the readings across the full ±90° mechanical sweep.</figcaption></figure></div></section>
+<a class="next" href="qkrt.html">Next project<b>Queen’s Knights →</b></a>
+</main>
+<h2 id="contact">Say hello</h2>
+<div class="contact"><a href="mailto:daniel.dubinko@gmail.com"><b>Email</b><span>daniel.dubinko@gmail.com</span></a><a href="https://www.linkedin.com/in/danieldubinko/" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/danieldubinko</span></a><a href="https://github.com/dannydubinko" target="_blank" rel="noopener"><b>GitHub</b><span>dannydubinko</span></a><a href="../assets/docs/resume.pdf" target="_blank" rel="noopener"><b>Resume</b><span>Open the PDF</span></a></div>
+<footer><span>© Daniel Dubinko</span></footer>
+</div></body>
 </html>
