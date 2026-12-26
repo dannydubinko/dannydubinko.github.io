@@ -1,186 +1,346 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daniel Dubinko</title>
+<meta name="description" content="Robotics, apps and what I’m learning while building with AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannydubinko.github.io/">
+<meta property="og:title" content="Daniel Dubinko">
+<meta property="og:description" content="Robotics, apps and what I’m learning while building with AI.">
+<meta property="og:image" content="https://dannydubinko.github.io/assets/site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Ctext x='12' y='46' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23fff'%3Ed%3C/text%3E%3Ccircle cx='47' cy='42' r='6' fill='%23D97757'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+body{margin:0}img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.rel{position:relative;overflow:hidden}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+img.fill{object-fit:cover}
+.ph{position:absolute;inset:0;overflow:hidden}
+.ph-ski{background:linear-gradient(#9db9d0,#dfe9f0 60%,#fff)}
+.ph-ski::before{content:'';position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(135deg,#5b6f86,#3d4f66);clip-path:polygon(0 100%,0 68%,16% 32%,28% 56%,47% 8%,67% 62%,80% 38%,100% 74%,100% 100%)}
+.ph-golf{background:radial-gradient(ellipse 70% 55% at 25% 118%,#6b8f55 0 98%,transparent 100%),radial-gradient(ellipse 80% 50% at 85% 125%,#4f7440 0 98%,transparent 100%),linear-gradient(#bcd6e6,#eaf1ea)}
+.ph-golf::before{content:'';position:absolute;left:62%;bottom:28%;width:3px;height:44%;background:#fff}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);background:#111}.mini img{width:100%;height:100%;object-fit:cover}
+.fan{display:flex;gap:7%;align-items:center;justify-content:center;background:var(--fan-bg,#222);padding:14px}
+.fan i{display:block;width:27%;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;transform:rotate(var(--r));box-shadow:0 10px 18px -8px rgba(0,0,0,.6)}
+.fan.posters i{border-radius:5px}
+.quote{display:grid;place-items:center;padding:18px;text-align:center;background:var(--q-bg,#222);color:var(--q-fg,#fff);font:italic 500 clamp(15px,1.8vw,24px)/1.2 var(--q-font,Georgia,serif)}
+.apps4{display:grid;grid-template-columns:repeat(2,1fr);gap:9%;padding:15%;background:var(--a-bg,#222);place-content:center}
+.apps4 i{display:grid;place-items:center;aspect-ratio:1;border-radius:24%;font:700 clamp(14px,2vw,28px) var(--a-font,system-ui);color:#fff;font-style:normal;box-shadow:0 8px 14px -6px rgba(0,0,0,.5)}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap');
+:root{--bg:#141210;--ac:#D97757;--dot:#7A4A38;
+ --tx:color-mix(in srgb,var(--bg) 8%,#fff);--mu:color-mix(in srgb,var(--bg) 32%,#fff);--card:color-mix(in srgb,var(--bg) 93%,#fff);--line:color-mix(in srgb,var(--bg) 88%,#fff);
+ --hi:color-mix(in srgb,var(--ac),#fff 42%);--end:color-mix(in srgb,var(--ac) 55%,var(--dot));
+ --q-bg:color-mix(in srgb,var(--bg) 90%,#fff);--q-fg:var(--hi);--q-font:Sora,system-ui,sans-serif;--fan-bg:var(--q-bg);--a-bg:var(--q-bg)}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:hidden;transition:background .4s}
+.glow{position:absolute;top:-200px;left:50%;width:min(1100px,100%);height:700px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--ac) 50%,transparent),color-mix(in srgb,var(--dot) 22%,transparent) 45%,transparent 70%);pointer-events:none}
+.wrap{position:relative;max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}.logo span{color:var(--ac)}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mu)}nav a:first-child{color:var(--tx)}
+.btn{padding:10px 20px;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--dot));color:var(--bg);font-weight:700;font-size:14px}
+.hero{padding:36px 0 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.pf{position:relative;justify-self:end;width:180px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -40px color-mix(in srgb,var(--ac) 70%,transparent)}
+.pf img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){}
+h1{font-size:clamp(40px,6.4vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:0 0 30px}
+h1 span{background:linear-gradient(90deg,var(--hi),var(--ac) 45%,var(--end));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,1.4vw,18px);color:var(--mu);max-width:27em;margin:0 0 12px;font-weight:300}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;font-weight:800;margin:48px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.sq{position:relative;display:block;aspect-ratio:1;min-width:0;cursor:pointer;outline:none;perspective:700px}
+.card{position:absolute;inset:0;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--card);border:1.5px solid color-mix(in srgb,var(--ac) 55%,transparent);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .15s ease-out,box-shadow .3s}
+.sq:is(:hover,:focus-visible) .card{--s:1.07;box-shadow:0 34px 50px -22px color-mix(in srgb,var(--ac) 65%,#000)}
+.sq:focus-visible .card{outline:2px solid var(--hi);outline-offset:3px}
+.sq:hover{z-index:2}
+.pic,.shade{position:absolute;inset:0}
+.pic .apps4{padding:13% 21% 31%;gap:7%}.pic .quote{padding:12px 12px 32%;font-size:clamp(13px,1.35vw,18px)}.pic .fan{padding-bottom:26%}
+.shade{background:linear-gradient(transparent 42%,rgba(12,10,9,.94));z-index:1}
+.lab{position:absolute;left:14px;right:10px;bottom:12px;z-index:2}
+.sq h3{margin:0;font-size:clamp(21px,2.3vw,31px);font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.sq small{display:block;font-size:11.5px;font-weight:600;color:var(--hi)}
+.glare{position:absolute;inset:0;z-index:3;border-radius:inherit;opacity:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 55%);transition:opacity .3s;pointer-events:none}
+.sq:hover .glare{opacity:1}
+html{overflow-x:hidden}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(max-width:560px){h2{margin:44px 0 14px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.card,.glare{transition:none}}
+nav a,.btn{cursor:pointer}nav a:hover{color:var(--ac)}
+.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.contact a{display:block;padding:20px;border-radius:20px;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);transition:border-color .2s,transform .2s;min-width:0}
+.contact a:hover{border-color:var(--ac);transform:translateY(-4px)}
+.contact b{display:block;font-size:18px;letter-spacing:-.03em}.contact span{display:block;font-size:13px;color:var(--mu);overflow-wrap:anywhere}
+@media(max-width:900px){.contact{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.contact{grid-template-columns:1fr;gap:10px}}
+footer{margin:56px 0 0;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--mu);display:flex;justify-content:space-between;font-size:13px}
+[hidden]{display:none!important}
+nav a:first-child{color:var(--mu)}nav a.on{color:var(--tx)}nav a:hover{color:var(--ac)}
+.title{font-size:clamp(38px,5.4vw,68px);margin:20px 0 18px}
+h3.group{font-size:clamp(20px,2vw,24px);letter-spacing:-.03em;margin:44px 0 18px;scroll-margin-top:20px}
+.sq.entry h3{font-size:clamp(14px,1.45vw,18px);letter-spacing:-.02em;line-height:1.25}
+.sq:not([href]):not([data-to]){cursor:default}
+.pic .quote.long{font-size:clamp(12px,1.15vw,14.5px);line-height:1.45;padding:14px 14px 42%}
+.duo{display:flex;gap:9%;align-items:center;justify-content:center;background:var(--q-bg);padding:0 12% 18%}
+.duo img{width:45%;aspect-ratio:1;border-radius:23%;box-shadow:0 12px 22px -10px #000}
+.duo.solo img{width:66%}
+/* About: a story, not a resume */
+.story{display:grid;grid-template-columns:minmax(0,660px) 150px;justify-content:space-between;gap:44px;align-items:start}
+.story img{order:2;width:150px;height:150px;object-fit:cover;object-position:center 30%;border-radius:50%}
+@media(max-width:600px){.story{display:block}.story img{float:right;width:96px;height:96px;margin:0 0 12px 16px}}
+.write{border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);border-radius:20px;padding:22px 24px;margin-bottom:18px;min-height:150px}
+.write b{display:block;font-size:24px;letter-spacing:-.03em;margin-bottom:6px}.write span{color:var(--mu);font-weight:300}
+.part p+p{margin-top:14px}.teasers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.teaser{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:20px}.teaser img{width:48px;height:48px;border-radius:23%;flex:none}.teaser h3{margin:2px 0 4px;font-size:19px;letter-spacing:-.03em}.teaser p{margin:0 0 12px;color:var(--mu);font-weight:300}.early{margin:22px 0 0;color:var(--mu)}.early a{color:var(--ac);font-weight:600;cursor:pointer}.reach{border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:20px;padding:22px 24px;margin:0 0 24px}.reach b{display:block;font-size:24px;letter-spacing:-.03em;margin-bottom:8px}.reach p{margin:0 0 16px;font-size:17px;line-height:1.65}.reach .btn{display:inline-block}.part{margin-bottom:30px}.part b{display:block;font-size:24px;letter-spacing:-.03em;margin-bottom:8px}.part p{margin:0;color:var(--mu);font-weight:300;font-size:17px;line-height:1.65}
+.cv{display:inline-block;margin-top:6px;color:var(--hi);font-size:15px}.cv:hover{text-decoration:underline}
+/* Life: one column you scroll through */
+.feed{max-width:860px;margin:0 auto}
+.feed>*{margin:0 0 110px}
+.js-reveal>*{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-reveal>.in{opacity:1;transform:none}
+.when{display:block;font-size:13px;font-weight:600;color:var(--hi);margin-bottom:8px}
+.feed h4{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.2;margin:0 0 6px}
+.feed p{margin:0;color:var(--mu);font-weight:300}
+.shot{position:relative;border-radius:22px;overflow:hidden;margin-bottom:18px}
+.wide .shot{aspect-ratio:16/9}
+.lean{width:62%}.lean .shot{aspect-ratio:4/5}.lean.right{margin-left:auto}
+.said blockquote{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.25;letter-spacing:-.03em;font-weight:300;font-style:italic}
+.said .when{margin:18px 0 0}
+.thing{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center}
+.thing i{display:block;aspect-ratio:2/3;border-radius:8px 14px 14px 8px;box-shadow:0 30px 50px -22px #000;transform:rotate(-4deg)}
+.thing.flipped{grid-template-columns:1fr 200px}.thing.flipped i{order:2;transform:rotate(4deg)}
+@media(max-width:900px){}
+@media(max-width:560px){.feed>*{margin-bottom:70px}.lean{width:86%}.thing,.thing.flipped{grid-template-columns:110px 1fr;gap:18px}.thing.flipped i{order:0}}
+@media(prefers-reduced-motion:reduce){.js-reveal>*{opacity:1;transform:none;transition:none}}
+@media(max-width:560px){header{flex-wrap:wrap;row-gap:14px}nav{order:3;width:100%;justify-content:space-between;padding-right:8px}.btn{white-space:nowrap}}
+/* Projects: three features, then the rest behind tabs */
+.feature{padding:42px 0;border-top:1px solid var(--line);scroll-margin-top:10px}
+.feature.first{border-top:0;padding-top:12px}
+.feature h2{margin:0;line-height:1.1;font-size:clamp(26px,3vw,36px)}
+.feature .lead{margin:14px 0 16px;max-width:600px;font-size:clamp(15px,1.3vw,17px);font-weight:300;color:var(--mu)}
+.kline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}.kline .kicker{margin:0}
+.soon{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--mu);vertical-align:middle;white-space:nowrap}
+.apphead{display:flex;gap:16px;align-items:center}.apphead img{width:56px;height:56px;border-radius:23%;box-shadow:0 14px 26px -14px #000}
+.kicker{display:block;font-size:13px;font-weight:600;color:var(--hi);margin-bottom:8px}
+.points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.points li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+/* one picture of the app on each device, straight on the page, no outlines */
+.devices{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:40px 3%;margin-top:30px}
+.dev{margin:0;text-align:center}.dev img{display:block;width:100%}
+.dev figcaption{margin-top:16px;font-size:14px;color:var(--mu)}
+.scr{background:#000;box-shadow:0 34px 60px -30px #000,0 0 90px -18px color-mix(in srgb,var(--ac) 48%,transparent)}
+.phone .scr{border-radius:40px;padding:7px}.phone img{border-radius:33px}
+.pad .scr{border-radius:28px;padding:11px}.pad img{border-radius:17px}
+.mac .scr{border-radius:16px;padding:6px}.mac img{border-radius:10px}
+.devices .mac{width:74%}.devices .pad{width:70%}.devices .phone{width:25%}
+.devices .pop{width:min(290px,80%)}.pop .scr{border-radius:18px;overflow:hidden;background:#292929}
+.phones{flex-wrap:nowrap;gap:3.5%}.phones .phone{width:31%}
+/* robot with its parts labelled in the site style */
+.rig{position:relative;aspect-ratio:1000/600;max-width:820px;margin:20px auto 0;container-type:inline-size}
+.rig:before{content:"";position:absolute;inset:4% 18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),transparent)}
+.rig>img{position:absolute;left:22%;top:12.5%;width:56%}
+.rig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rig line{stroke:var(--ac);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin{position:absolute;left:var(--x);top:var(--y);font-style:normal;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 28%,transparent)}
+.tagl{position:absolute;transform:translateY(-50%);white-space:nowrap;padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);font-size:clamp(11px,1.35cqw,15px);font-weight:600}
+.tagl.l{transform:translate(-100%,-50%)}
+.pin b{display:none}.legend{display:none}
+@media(max-width:700px){.rig{aspect-ratio:906/728}.rig>img{left:0;top:0;width:100%}.rig:before{inset:4%}.rig svg,.tagl{display:none}
+.pin{left:var(--px);top:var(--py);width:22px;height:22px;margin:-11px 0 0 -11px;box-shadow:none}.pin b{display:grid;place-items:center;height:100%;font-size:11px;color:var(--bg)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:20px 0 0;padding-left:20px;font-size:13px}
+.points{grid-template-columns:1fr}
+.devices{gap:28px 3%}.devices .mac,.devices .pad{width:100%}.devices .phone{width:62%}
+.pad .scr{border-radius:16px;padding:6px}.pad img{border-radius:10px}.phone .scr{border-radius:34px;padding:6px}.phone img{border-radius:28px}
+.phones{flex-wrap:wrap;gap:24px}.phones .phone{width:70%}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.links a{padding:10px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);font-size:14px;font-weight:600}.links a:first-child{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 14px Sora,system-ui,sans-serif;color:var(--mu);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:24px}
+.panel .pv{aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#fff;position:relative}.panel .pv img{width:100%;height:100%;object-fit:contain}
+.panel h4{margin:0 0 8px;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.2}.panel p{margin:0;color:var(--mu);font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{font-size:12.5px;color:var(--hi);padding:4px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+/* Life tabs */
+.lifetabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 0;margin:0 0 34px;scroll-margin-top:0}
+.more{display:inline-block;margin-top:14px;font:600 14px Sora,system-ui,sans-serif;color:var(--hi);background:none;border:0;padding:0;cursor:pointer}.more:hover{text-decoration:underline}
+@media(max-width:900px){.panel{grid-template-columns:1fr;gap:24px}}
+/* GitHub activity at the top of Projects */
+.gh{margin:8px 0 16px;scroll-margin-top:10px}.gh+.feature{padding-top:32px}
+.ghlink{display:inline-block;margin-top:14px;font-size:13px;color:var(--mu);text-decoration:none}
+.ghlink:hover,.ghlink:focus-visible{color:var(--tx)}
+.ghcal{display:grid;grid-template-columns:repeat(var(--w),minmax(0,34px));gap:3px}
+.ghcal span{font-size:12px;color:var(--mu);white-space:nowrap;height:20px;grid-row:1}
+.ghcal>*{grid-column:var(--col)}.ghcal i{grid-row:var(--row);aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.ghcal i.l1{background:color-mix(in srgb,var(--ac) 34%,var(--bg))}.ghcal i.l2{background:color-mix(in srgb,var(--ac) 58%,var(--bg))}
+.ghcal i.l3{background:color-mix(in srgb,var(--ac) 80%,var(--bg))}.ghcal i.l4{background:color-mix(in srgb,var(--ac) 70%,#fff)}
+@media(max-width:700px){.ghcal>*{grid-column:var(--scol)}.ghcal{grid-template-columns:repeat(var(--s),minmax(0,30px));gap:2px}.ghcal .old{display:none}}
+.part{margin-bottom:24px}.part b,.reach b{font-size:20px}.part p,.reach p{font-size:15.5px}.story{grid-template-columns:minmax(0,600px) 150px}
+@media(max-width:600px){.story{display:block}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:16px;text-align:center}.pf{order:-1;justify-self:center;width:150px}.hero p{margin-left:auto;margin-right:auto}}
+</style></head><body><div class="glow"></div><div class="wrap" id="app"></div>
+<script>const IMG = 'assets/images/';
+window.SITE = {
+  name: 'Daniel Dubinko',
+  short: 'Daniel',
+  line: 'Mechatronics and Robotics Engineering, Queen’s University, 2026',
+  groups: { work: 'Work', life: 'Life' },
+  sections: {
+    apps: { label: 'Apps', group: 'work', type: 'cards',
+      blurb: 'Software I design and build for iPhone, iPad and Mac.',
+      items: [] },
+    robotics: { label: 'Robotics', group: 'work', type: 'cards',
+      blurb: 'Every project from my original portfolio: motion planning, state estimation and control, where algorithms meet real hardware.',
+      items: [
+        { title: 'Autonomous litter-collecting robot', meta: 'Capstone', text: 'A full autonomous system: navigation, searching, and pick and place on a Unitree Go1 with an arm.', tags: ['ROS 2', 'Nav2', 'UDP', 'URDF'], img: 'assets/site/e9a1c94239cf.jpg' },
+        { title: 'FlipWalker state estimation', meta: 'Research', text: 'Proprioceptive state estimation for the underactuated FlipWalker robot, with iterative design and control architecture for the walking mechanism.', tags: ['C++', 'Controls', 'CAD'], img: 'assets/site/fd9f20bc5da9.jpg' },
+        { title: 'Queen’s Knights robotics controls', meta: 'Design team', text: 'Flywheel control systems and iterative hardware design.', tags: ['Hardware', 'Controls'], img: 'assets/site/b449632a6f28.jpg' },
+        { title: 'Automated pet feeder', meta: 'Hardware + web', text: 'Hardware integration with a web-based scheduling front-end.', tags: ['Node.js', 'Raspberry Pi', 'Arduino'], img: 'assets/site/ce1a9503b9e8.jpg' },
+        { title: 'Mapping rover for indoor air quality', meta: 'Mapping', text: 'Indoor navigation and SLAM for generating spatial heat maps of CO₂.', tags: ['C++', 'ROS', 'SLAM'], img: 'assets/site/bd43702eff6e.jpg' },
+        { title: 'Automatic loader', meta: 'Mechanical design', text: 'Automated loading mechanism design and implementation.', tags: ['Mechanical Design', 'Automation'], img: 'assets/site/fcfa9d4fd5ee.jpg' },
+        { title: 'Research: Queen’s Ingenuity Labs', meta: 'Research', text: 'Real-time human–robot interaction system using VR and robotic arms.', tags: ['VR', 'HRI', 'Vicon'] }
+      ] },
+    ai: { label: 'AI', group: 'work', type: 'essays', kicker: 'Side blog',
+      blurb: 'A side blog: what I am learning while building with Claude.',
+      items: [] },
+    skiing: { label: 'Skiing', group: 'life', type: 'photos', ph: 'ski',
+      blurb: 'Where the season goes. Photos, favourite runs, and what I learned on the way down.',
+      items: [] },
+    golf: { label: 'Golf', group: 'life', type: 'photos', ph: 'golf',
+      blurb: 'Slowly getting better. Rounds, courses, and the swing I am rebuilding.',
+      items: [] },
+    books: { label: 'Books', group: 'life', type: 'covers',
+      blurb: 'What I am reading, what I finished, and what stuck.',
+      items: [] },
+    shows: { label: 'Shows', group: 'life', type: 'covers', poster: true,
+      blurb: 'Series and films I loved enough to recommend.',
+      items: [] },
+    thoughts: { label: 'Thoughts', group: 'life', type: 'essays',
+      blurb: 'Short writing: things I figured out, things I am still figuring out.',
+      items: [] }
+  }
+};
+</script><script>const S=SITE.sections, W=['apps','robotics','ai'], L=['skiing','golf','books','shows','thoughts'];
+const cnt=k=>S[k].items.length+' '+(k==='ai'?'posts':S[k].type==='cards'?'projects':'entries');
+const blurb=k=>S[k].blurb.split('.')[0]+'.';
+const APPC=['#E3A06B','#2EB8A8','#7C5CFF','#FF6B6B'];
+// picture that fills its (position:relative) parent
+function pic(k,mode){
+  const s=S[k];
+  if(k==='apps') return `<div class="apps4 fill">${s.items.map((a,i)=>`<i style="background:${APPC[i]}">${a.title[0]}</i>`).join('')}</div>`;
+  if(k==='robotics') return mode==='mini'?`<div class="mini fill">${s.items.slice(0,3).map(i=>`<img src="${i.img}" alt="">`).join('')}</div>`:`<img class="fill" src="${s.items[0].img}" alt="">`;
+  if(k==='ai'||k==='thoughts') return `<div class="quote fill">“${s.items[0].title}”</div>`;
+  if(k==='skiing'||k==='golf') return `<div class="ph ph-${s.ph}"></div>`;
+  return `<div class="fan fill ${s.poster?'posters':''}">${s.items.slice(0,3).map((c,i)=>`<i style="--r:${(i-1)*6}deg;background:linear-gradient(160deg,${c.c1},${c.c2})"></i>`).join('')}</div>`;
+}
+const PHOTO='assets/site/d742c8f21e14.jpg';
+const HELLO=['Hi, I’m Daniel.','I am curious about robotics, app development, learning and note taking.','Off the clock I’m on skis, on the golf course, or hyperfixating on a random new hobby.'];
+</script>
+<script>
+const SHOW_LIFE=false; // build_home.py turns this on for home-dev.html only
+const APPS=[{n:'Sparrow',img:'<img src="assets/site/00b88e918d38.png" alt="Sparrow Notes icon">',m:'iPhone · iPad · Mac',soon:'Coming to beta soon'},{n:'Stride',img:'<img src="assets/site/3e3fd248e72e.png" alt="Stride icon">',m:'iPhone · Mac',soon:'Coming soon'},{n:'Mac Throttle',img:'<img src="assets/site/a2ac7cf48c70.svg" alt="Mac Throttle icon">',m:'Mac · Open source'},{n:'Progress',img:'<img src="assets/site/8c5f2fa27d5b.svg" alt="Progress icon">',m:'Mac'}];
+const ext='target="_blank" rel="noopener"';
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Dubinko | Robotics Portfolio</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
-</head>
+// Projects
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const dev=(cls,file,label,alt)=>`<figure class="dev ${cls}"><div class="scr"><img src="${file}" alt="${alt}"></div><figcaption>${label}</figcaption></figure>`;
+const appFeature=(cls,id,app,title,lead,points,devices,devCls='',after='')=>`<section class="feature ${cls}" ${id?`id="${id}"`:''}><div class="apphead">${app.img}<div><div class="kline"><span class="kicker">${app.m}</span>${app.soon?`<span class="soon">${app.soon}</span>`:''}</div><h2>${title}</h2></div></div><p class="lead">${lead}</p>${points.length?`<ul class="points">${points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="devices ${devCls}">${devices}</div>${after}</section>`;
+// parts of the robot: name, point on the picture (in %), label place (in %), label side
+const PARTS=[['OpenManipulator X arm',60.8,21.6,27,9,'l'],['Raspberry Pi',55.8,33,23,27,'l'],['Power distribution',32.1,36.7,21,45,'l'],['Unitree Go1',28.8,55,21,70,'l'],['RealSense camera',85.1,4.8,83,9,''],['LiDAR',76.3,68,83,62,''],['IMU',70.6,70.8,83,78,'']];
+const inBox=p=>[22+.56*p[1],12.5+.56*p[2]*(728/906)*(1000/600)]; // picture point -> place in the wide layout
+const rig=()=>`<div class="rig"><img src="assets/site/143affc43d0b.png" alt="The Go1 robot with an arm on its back"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${PARTS.map(p=>{const [x,y]=inBox(p);return `<line x1="${p[3]}" y1="${p[4]}" x2="${x}" y2="${y}"/>`}).join('')}</svg>${PARTS.map((p,i)=>`<i class="pin" style="--x:${inBox(p)[0]}%;--y:${inBox(p)[1]}%;--px:${p[1]}%;--py:${p[2]}%"><b>${i+1}</b></i><span class="tagl ${p[5]}" style="left:${p[3]}%;top:${p[4]}%">${p[0]}</span>`).join('')}</div><ol class="legend">${PARTS.map(p=>`<li>${p[0]}</li>`).join('')}</ol>`;
+const capstone=(id='p-robotics')=>`<section class="feature" ${id?`id="${id}"`:''}><span class="kicker">Robotics · Capstone</span><h2>Litter-collecting robot</h2><p class="lead">A robot dog with an arm that maps a space, spots cans with a camera and picks them up.</p>${rig()}<div class="links"><a href="projects/capstone.html" ${ext}>Read the write-up</a><a href="https://www.youtube.com/watch?v=BLDHaaSrFvM" ${ext}>Watch the video</a></div></section>`;
+// the other robotics projects, in the order of content.js
+const REST=[['flipwalker','FlipWalker'],['qkrt','Queen’s Knights'],['petfeeder','Pet feeder'],['co2','Air quality rover'],['loader','Automatic loader'],['queens','Ingenuity Labs']];
+function panel(i){const it=S.robotics.items[i+1],file=REST[i][0];
+ return `<div class="pv">${it.img?`<img src="${it.img}" alt="">`:'<div class="quote fill">VR · Robotic arms · Human–robot interaction</div>'}</div><div><span class="kicker">${it.meta}</span><h4>${it.title}</h4><p>${it.text}</p><div class="tags">${it.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="links"><a href="projects/${file}.html" ${ext}>Read more</a></div></div>`}
 
-<body>
-
-    <nav>
-        <div class="nav-container nav-grid">
-            <div class="nav-left">
-                <h1 class="logo"><a href="https://dannydubinko.github.io/"
-                        style="text-decoration: none; color: inherit;">danieldubinko.</a></h1>
-            </div>
-            <div class="nav-center">
-                <img src="assets/images/logo.png" alt="Logo" class="center-logo">
-            </div>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="mailto:daniel.dubinko@icloud.com">contact me</a></li>
-                    <li><a href="assets/docs/resume.pdf" target="_blank">resume</a></li>
-                    <li><a href="https://github.com/dannydubinko" target="_blank">github</a></li>
-                    <li><a href="https://www.linkedin.com/in/danieldubinko/" target="_blank">linkedin</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero" id="toc">
-        <div class="container hero-container toc-container">
-            <ul class="toc-list">
-                <li><a href="#about">about</a></li>
-                <li><a href="#education">education</a></li>
-                <li><a href="#experience">experience</a></li>
-                <li><a href="#projects">projects</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">about</h2>
-            <div class="about-content" style="display: flex; gap: 40px; align-items: flex-start; margin-top: 20px;">
-                <div class="about-text" style="flex: 1;">
-                    <p style="margin-bottom: 15px;">Hello, I'm Daniel Dubinko. Mechatronics and Robotics Engineering
-                        Graduate from Queen's University.</p>
-                    <p class="bio" style="margin-bottom: 15px;">Focused on motion planning, state estimation, and
-                        control for autonomous
-                        robotic systems. I enjoy working at the system level where algorithms meet real hardware, from
-                        simulation to deployment.</p>
-                </div>
-                <div class="hero-image-wrapper" style="flex-shrink: 0; width: 250px; height: 250px;">
-                    <img src="assets/images/profile_picture.jpg" alt="Daniel Dubinko" class="profile-img">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="section">
-        <div class="container">
-            <h2 class="section-title">education</h2>
-            <div style="margin-top: 20px;">
-                <p>B.A.Sc. Mechatronics and Robotics Engineering, Queen's University (2026)</p>
-                <br>
-                <p><i>Relevant Coursework:</i></p>
-                <ul style="list-style-type: none; margin-top: 10px; margin-bottom: 20px;">
-                    <li><b>ELEC 475:</b> Computer Vision and Deep Learning</li>
-                    <li><b>ELEC 425:</b> Machine Learning and Deep Learning</li>
-                    <li><b>MREN 446:</b> Mobile Robotics (Ground Vehicle Algorithms)</li>
-                    <li><b>MREN 348:</b> Intro to Robotics & Coordinate Transformations</li>
-                    <li><b>ELEC 326:</b> Probability and Random Processes</li>
-                    <li><b>ELEC 279:</b> Java and Object Oriented Programming</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">experience</h2>
-            <div class="timeline" style="margin-top: 20px;">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p><strong>Guidance and Navigation Intern</strong></p>
-                        <p style="margin-bottom: 5px;">MDA Space</p>
-                        <!-- <ul style="list-style-type: none; margin-top: 10px; padding-left: 0;">
-                            <li>- Path Planning</li>
-                            <li>- Machine Learning Data Augmentation</li>
-                        </ul> -->
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p><strong>Autonomy Team Intern</strong></p>
-                        <p style="margin-bottom: 5px;">Maclean Engineering</p>
-                        <!-- <ul style="list-style-type: none; margin-top: 10px; padding-left: 0;">
-                        </ul> -->
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p><strong>Control Team Developer</strong></p>
-                        <p style="margin-bottom: 5px;">Queen's Knights Robotics Design Team</p>
-                        <!-- <ul style="list-style-type: none; margin-top: 10px; padding-left: 0;">
-                        </ul> -->
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <p><strong>Undergraduate Research Assistant</strong></p>
-                        <p style="margin-bottom: 5px;">Ingenuity Labs at Queen's University</p>
-                        <!-- <ul style="list-style-type: none; margin-top: 10px; padding-left: 0;">
-                        </ul> -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- <h2 class="section-title" style="margin-top: 40px; margin-bottom: 10px;">skills</h2>
-            <p>Python, C++, Java, ROS2, Linux, Git, Bash, MATLAB, Raspberry PI, OnShape </p> -->
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">projects</h2>
-            <div class="project-list" style="margin-top: 20px; display: flex; flex-direction: column; gap: 30px;">
-                <div class="project-item">
-                    <p><strong><a href="projects/capstone.html">autonomous litter-collecting robot -
-                                capstone↗</a></strong></p>
-                    <p>Full autonomous robotics system featuring autonomous navigation, searching, and pick and place.
-                    </p>
-                    <p class="tech-stack" style="color: #666;">[ROS · Nav2 · UDP · URDF]</p>
-                </div>
-                <div class="project-item">
-                    <p><strong><a href="projects/flipwalker.html">proprioceptive state estimation for the underactuated
-                                flipWalker robot↗</a></strong></p>
-                    <p>Iterative design and control architecture for a walking robot mechanism.</p>
-                    <p class="tech-stack" style="color: #666;">[C++ · Controls · CAD]</p>
-                </div>
-                <div class="project-item">
-                    <p><strong><a href="projects/qkrt.html">queen's knights robotics controls↗</a></strong></p>
-                    <p>Flywheel control systems and iterative hardware design.</p>
-                    <p class="tech-stack" style="color: #666;">[Hardware · Controls]</p>
-                </div>
-                <div class="project-item">
-                    <p><strong><a href="projects/petfeeder.html">automated pet feeder↗</a></strong></p>
-                    <p>Hardware integration with a web-based scheduling front-end.</p>
-                    <p class="tech-stack" style="color: #666;">[Node.js · Raspberry Pi · Arduino]</p>
-                </div>
-                <div class="project-item">
-                    <p><strong><a href="projects/co2.html">mapping rover for indoor air quality monitoring↗</a></strong></p>
-                    <p>Indoor navigation and SLAM for generating spatial heat maps.</p>
-                    <p class="tech-stack" style="color: #666;">[C++ · ROS · SLAM]</p>
-                </div>
-                <!-- <div class="project-item">
-                    <p><strong><a href="projects/loader.html">automatic loader↗</a></strong></p>
-                    <p>Automated loading mechanism design and implementation.</p>
-                    <p class="tech-stack" style="color: #666;">[Mechanical Design · Automation]</p>
-                </div> -->
-                <!-- <div class="project-item">
-                    <p><strong><a href="projects/queens.html">research: queen's ingenuity labs↗</a></strong></p>
-                    <p>Real-time human–robot interaction system using VR and robotic arms.</p>
-                    <p class="tech-stack" style="color: #666;">[VR · HRI · Vicon]</p>
-                </div> -->
-            </div>
-        </div>
-    </section>
-
-
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-title">skills</h2>
-            <p>Python &bull; C++ &bull; Java &bull; ROS2 &bull; Linux &bull; Git &bull; Bash &bull; MATLAB &bull;
-                Raspberry PI &bull; OnShape</p>
-        </div>
-    </section>
-
-
-    <script src="assets/js/script.js"></script>
-</body>
-
-</html>
+// Life: favourites first, then one scroll per topic
+const item=(k,i)=>S[k].items[i], meta=(k,i)=>item(k,i).meta.replace('SAMPLE · ','');
+const when=(k,i)=>`<span class="when">${S[k].label} · ${meta(k,i)}</span>`;
+function moment(k,i,n,extra=''){const it=item(k,i),t=S[k].type;
+ if(t==='photos')return `<article class="${['wide','lean','lean right'][n%3]}"><div class="shot"><div class="ph ph-${S[k].ph}"></div></div>${when(k,i)}<h4>${it.title}</h4><p>${it.text}</p>${extra}</article>`;
+ if(t==='covers')return `<article class="thing ${n%2?'flipped':''}"><i style="background:linear-gradient(160deg,${it.c1},${it.c2})"></i><div>${when(k,i)}<h4>${it.title}</h4><p>A line about why it stuck goes here.</p>${extra}</div></article>`;
+ return `<article class="said"><blockquote>“${it.text}”</blockquote><span class="when">${it.title} · ${meta(k,i)}</span>${extra}</article>`}
+const FAVES=[['skiing',2],['books',0],['golf',1],['shows',1],['thoughts',0]];
+const feed=tab=>tab==='faves'
+ ?FAVES.map(([k,i],n)=>moment(k,i,n,`<button class="more" data-tab="${k}">See all ${S[k].label.toLowerCase()} →</button>`)).join('')
+ :S[tab].items.map((_,i)=>moment(tab,i,i)).join('');
+// the public apps. On the home page: no bullet points, a link to Projects instead
+// GitHub activity. CONTRIB is the copy put in by build_home.py; the page then asks for the newest file
+const CONTRIB={"total":914,"days":[["2025-12-21",0,0],["2025-12-22",0,0],["2025-12-23",0,0],["2025-12-24",0,0],["2025-12-25",0,0],["2025-12-26",0,0],["2025-12-27",0,0],["2025-12-28",0,0],["2025-12-29",0,0],["2025-12-30",0,0],["2025-12-31",0,0],["2026-01-01",0,0],["2026-01-02",0,0],["2026-01-03",0,0],["2026-01-04",0,0],["2026-01-05",0,0],["2026-01-06",0,0],["2026-01-07",0,0],["2026-01-08",0,0],["2026-01-09",0,0],["2026-01-10",0,0],["2026-01-11",0,0],["2026-01-12",0,0],["2026-01-13",0,0],["2026-01-14",0,0],["2026-01-15",0,0],["2026-01-16",0,0],["2026-01-17",0,0],["2026-01-18",0,0],["2026-01-19",0,0],["2026-01-20",0,0],["2026-01-21",0,0],["2026-01-22",0,0],["2026-01-23",1,1],["2026-01-24",0,0],["2026-01-25",0,0],["2026-01-26",0,0],["2026-01-27",0,0],["2026-01-28",0,0],["2026-01-29",0,0],["2026-01-30",0,0],["2026-01-31",3,1],["2026-02-01",1,1],["2026-02-02",0,0],["2026-02-03",0,0],["2026-02-04",0,0],["2026-02-05",0,0],["2026-02-06",3,1],["2026-02-07",0,0],["2026-02-08",2,1],["2026-02-09",10,1],["2026-02-10",3,1],["2026-02-11",11,1],["2026-02-12",1,1],["2026-02-13",1,1],["2026-02-14",0,0],["2026-02-15",0,0],["2026-02-16",0,0],["2026-02-17",0,0],["2026-02-18",0,0],["2026-02-19",0,0],["2026-02-20",0,0],["2026-02-21",0,0],["2026-02-22",0,0],["2026-02-23",0,0],["2026-02-24",0,0],["2026-02-25",0,0],["2026-02-26",14,1],["2026-02-27",0,0],["2026-02-28",0,0],["2026-03-01",0,0],["2026-03-02",2,1],["2026-03-03",8,1],["2026-03-04",1,1],["2026-03-05",0,0],["2026-03-06",5,1],["2026-03-07",6,1],["2026-03-08",0,0],["2026-03-09",2,1],["2026-03-10",3,1],["2026-03-11",0,0],["2026-03-12",0,0],["2026-03-13",0,0],["2026-03-14",0,0],["2026-03-15",0,0],["2026-03-16",2,1],["2026-03-17",0,0],["2026-03-18",3,1],["2026-03-19",0,0],["2026-03-20",0,0],["2026-03-21",0,0],["2026-03-22",0,0],["2026-03-23",0,0],["2026-03-24",0,0],["2026-03-25",0,0],["2026-03-26",0,0],["2026-03-27",0,0],["2026-03-28",0,0],["2026-03-29",0,0],["2026-03-30",3,1],["2026-03-31",0,0],["2026-04-01",0,0],["2026-04-02",1,1],["2026-04-03",0,0],["2026-04-04",0,0],["2026-04-05",0,0],["2026-04-06",0,0],["2026-04-07",0,0],["2026-04-08",0,0],["2026-04-09",0,0],["2026-04-10",0,0],["2026-04-11",0,0],["2026-04-12",0,0],["2026-04-13",0,0],["2026-04-14",0,0],["2026-04-15",0,0],["2026-04-16",0,0],["2026-04-17",0,0],["2026-04-18",1,1],["2026-04-19",4,1],["2026-04-20",0,0],["2026-04-21",0,0],["2026-04-22",3,1],["2026-04-23",0,0],["2026-04-24",0,0],["2026-04-25",0,0],["2026-04-26",0,0],["2026-04-27",0,0],["2026-04-28",0,0],["2026-04-29",0,0],["2026-04-30",0,0],["2026-05-01",0,0],["2026-05-02",0,0],["2026-05-03",0,0],["2026-05-04",0,0],["2026-05-05",0,0],["2026-05-06",0,0],["2026-05-07",0,0],["2026-05-08",0,0],["2026-05-09",0,0],["2026-05-10",0,0],["2026-05-11",0,0],["2026-05-12",0,0],["2026-05-13",0,0],["2026-05-14",0,0],["2026-05-15",0,0],["2026-05-16",0,0],["2026-05-17",0,0],["2026-05-18",0,0],["2026-05-19",0,0],["2026-05-20",0,0],["2026-05-21",0,0],["2026-05-22",0,0],["2026-05-23",0,0],["2026-05-24",0,0],["2026-05-25",0,0],["2026-05-26",0,0],["2026-05-27",0,0],["2026-05-28",0,0],["2026-05-29",0,0],["2026-05-30",0,0],["2026-05-31",0,0],["2026-06-01",0,0],["2026-06-02",0,0],["2026-06-03",0,0],["2026-06-04",0,0],["2026-06-05",0,0],["2026-06-06",0,0],["2026-06-07",0,0],["2026-06-08",0,0],["2026-06-09",0,0],["2026-06-10",0,0],["2026-06-11",0,0],["2026-06-12",0,0],["2026-06-13",0,0],["2026-06-14",0,0],["2026-06-15",0,0],["2026-06-16",0,0],["2026-06-17",0,0],["2026-06-18",0,0],["2026-06-19",0,0],["2026-06-20",0,0],["2026-06-21",0,0],["2026-06-22",0,0],["2026-06-23",0,0],["2026-06-24",0,0],["2026-06-25",0,0],["2026-06-26",0,0],["2026-06-27",0,0],["2026-06-28",0,0],["2026-06-29",12,1],["2026-06-30",0,0],["2026-07-01",0,0],["2026-07-02",0,0],["2026-07-03",0,0],["2026-07-04",0,0],["2026-07-05",2,1],["2026-07-06",3,1],["2026-07-07",0,0],["2026-07-08",0,0],["2026-07-09",0,0],["2026-07-10",0,0],["2026-07-11",0,0],["2026-07-12",0,0],["2026-07-13",0,0],["2026-07-14",0,0],["2026-07-15",0,0],["2026-07-16",0,0],["2026-07-17",0,0],["2026-07-18",0,0],["2026-07-19",0,0],["2026-07-20",0,0],["2026-07-21",0,0],["2026-07-22",1,1],["2026-07-23",0,0],["2026-07-24",0,0],["2026-07-25",0,0],["2026-07-26",0,0],["2026-07-27",0,0],["2026-07-28",0,0],["2026-07-29",0,0],["2026-07-30",0,0],["2026-07-31",2,1],["2026-08-01",0,0],["2026-08-02",0,0],["2026-08-03",0,0],["2026-08-04",0,0],["2026-08-05",1,1],["2026-08-06",0,0],["2026-08-07",0,0],["2026-08-08",0,0],["2026-08-09",0,0],["2026-08-10",0,0],["2026-08-11",0,0],["2026-08-12",0,0],["2026-08-13",2,1],["2026-08-14",2,1],["2026-08-15",0,0],["2026-08-16",0,0],["2026-08-17",4,1],["2026-08-18",0,0],["2026-08-19",0,0],["2026-08-20",0,0],["2026-08-21",0,0],["2026-08-22",0,0],["2026-08-23",0,0],["2026-08-24",0,0],["2026-08-25",0,0],["2026-08-26",0,0],["2026-08-27",0,0],["2026-08-28",0,0],["2026-08-29",0,0],["2026-08-30",0,0],["2026-08-31",0,0],["2026-09-01",0,0],["2026-09-02",0,0],["2026-09-03",3,1],["2026-09-04",0,0],["2026-09-05",0,0],["2026-09-06",0,0],["2026-09-07",0,0],["2026-09-08",0,0],["2026-09-09",2,1],["2026-09-10",8,1],["2026-09-11",9,1],["2026-09-12",1,1],["2026-09-13",1,1],["2026-09-14",5,1],["2026-09-15",17,1],["2026-09-16",21,1],["2026-09-17",0,0],["2026-09-18",0,0],["2026-09-19",0,0],["2026-09-20",0,0],["2026-09-21",0,0],["2026-09-22",0,0],["2026-09-23",2,1],["2026-09-24",1,1],["2026-09-25",0,0],["2026-09-26",0,0],["2026-09-27",1,1],["2026-09-28",1,1],["2026-09-29",0,0],["2026-09-30",0,0],["2026-10-01",0,0],["2026-10-02",0,0],["2026-10-03",0,0],["2026-10-04",1,1],["2026-10-05",0,0],["2026-10-06",0,0],["2026-10-07",0,0],["2026-10-08",0,0],["2026-10-09",0,0],["2026-10-10",0,0],["2026-10-11",0,0],["2026-10-12",0,0],["2026-10-13",0,0],["2026-10-14",0,0],["2026-10-15",0,0],["2026-10-16",0,0],["2026-10-17",0,0],["2026-10-18",0,0],["2026-10-19",0,0],["2026-10-20",0,0],["2026-10-21",0,0],["2026-10-22",0,0],["2026-10-23",26,2],["2026-10-24",7,1],["2026-10-25",7,1],["2026-10-26",15,1],["2026-10-27",10,1],["2026-10-28",0,0],["2026-10-29",7,1],["2026-10-30",0,0],["2026-10-31",11,1],["2026-11-01",40,2],["2026-11-02",10,1],["2026-11-03",10,1],["2026-11-04",32,2],["2026-11-05",2,1],["2026-11-06",8,1],["2026-11-07",2,1],["2026-11-08",11,1],["2026-11-09",27,2],["2026-11-10",10,1],["2026-11-11",7,1],["2026-11-12",3,1],["2026-11-13",2,1],["2026-11-14",6,1],["2026-11-15",11,1],["2026-11-16",13,1],["2026-11-17",1,1],["2026-11-18",1,1],["2026-11-19",10,1],["2026-11-20",12,1],["2026-11-21",5,1],["2026-11-22",22,1],["2026-11-23",14,1],["2026-11-24",23,2],["2026-11-25",42,2],["2026-11-26",23,2],["2026-11-27",17,1],["2026-11-28",13,1],["2026-11-29",28,2],["2026-11-30",2,1],["2026-12-01",13,1],["2026-12-02",10,1],["2026-12-03",5,1],["2026-12-04",8,1],["2026-12-05",2,1],["2026-12-06",4,1],["2026-12-07",7,1],["2026-12-08",6,1],["2026-12-09",3,1],["2026-12-10",15,1],["2026-12-11",2,1],["2026-12-12",9,1],["2026-12-13",89,4],["2026-12-14",40,2],["2026-12-15",9,1],["2026-12-16",4,1],["2026-12-17",0,0],["2026-12-18",0,0],["2026-12-19",0,0],["2026-12-20",0,0],["2026-12-21",0,0],["2026-12-22",0,0],["2026-12-23",2,1]]};
+const GH='https://github.com/dannydubinko';
+// the graph runs from SINCE to UNTIL, days still to come in grey. Once UNTIL has passed it shows the last year
+const SINCE='2026-11-01', UNTIL='2027-12-31';
+function dates(from,to){const out=[];for(const t=new Date(from+'T12:00Z');;t.setUTCDate(t.getUTCDate()+1)){const k=t.toISOString().slice(0,10);if(k>to)return out;out.push(k)}}
+function activity(data){
+ const saved=new Map(data.days.map(([t,c,l])=>[t,[c,l]])), latest=data.days[data.days.length-1][0], fixed=latest<=UNTIL;
+ const days=fixed?dates(SINCE,UNTIL).map(t=>[t,...(saved.get(t)||[null,0])]):data.days.slice(-365);
+ const when=fixed?'since November 2026':'in the last year';
+ const at=t=>new Date(t+'T12:00'), lead=at(days[0][0]).getDay(), weeks=Math.ceil((lead+days.length)/7);
+ // a phone has room for 26 weeks: the first ones, then moving along so today stays in view
+ const short=Math.min(26,weeks), now=Math.floor((lead+days.filter(x=>x[0]<=latest).length-1)/7), cut=Math.max(0,Math.min(weeks-short,now-21));
+ const col=w=>`--col:${w+1};--scol:${w-cut+1}`, hide=w=>w<cut||w>=cut+short?'old':'';
+ const day=t=>at(t).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+ let months='',last=-1,used=-9;
+ days.forEach(([t],i)=>{const n=lead+i,w=Math.floor(n/7),m=at(t).getMonth();if((n%7===0||i===0)&&m!==last){last=m;if(w-used>1&&w<weeks-1){used=w;
+  const label=at(t).toLocaleDateString('en-CA',{month:'short'})+(m===0?' ’'+String(at(t).getFullYear()).slice(2):'');
+  months+=`<span class="${hide(w)}" style="${col(w)}">${label}</span>`}}});
+ const cells=days.map(([t,c,l],i)=>{const n=lead+i,w=Math.floor(n/7),tip=c===null?'':`title="${c} contribution${c===1?'':'s'} on ${day(t)}"`;
+  return `<i class="l${l} ${hide(w)}" style="${col(w)};--row:${n%7+2}" ${tip}></i>`}).join('');
+ return `<div class="ghcal" style="--w:${weeks};--s:${short}" role="img" aria-label="My GitHub activity ${when}">${months}${cells}</div><a class="ghlink" href="${GH}" ${ext}>GitHub ↗</a>`;
+}
+const appSections=home=>{const more=home?`<div class="links" style="justify-content:center"><a data-to="projects">More on the Projects page</a></div>`:'';
+ const f=(cls,id,app,title,lead,points,shots,shotCls='',after='')=>appFeature(home?cls:'',home?'':id,app,title,lead,home?[]:points,shots,shotCls,after+(home&&!after?more:''));
+ return [f('first','',APPS[2],'Mac Throttle','A menu bar dial that sets how warm my Mac may run, so I can keep using it while Claude Code works.',['Five modes, from Sleep to Forge','Claude asks it before a build or a simulator','Shows chip heat, fans and what is running','No sudo and no passwords'],dev('pop','assets/site/760e09276428.png','The menu bar panel','The Mac Throttle panel with its five modes'),'',`<div class="links" style="justify-content:center"><a href="https://github.com/dannydubinko/mac-throttle" ${ext}>See it on GitHub</a></div>`),
+ f('','',APPS[3],'Progress','A menu bar app that shows how far my builds, tests and Claude Code sessions have got, and which one needs me.',['Live progress for builds, tests and release uploads','Claude Code sessions sorted into Needs you, Working and Done','A percent only when there is something real to count','It only watches, and never touches the build'],dev('pop','assets/site/ff295fe14c5b.png','The menu bar panel','The Progress panel with a build, tests and Claude Code sessions, using sample data'))].join('\n')};
+// apps that are not out yet: name, one line, no screenshots
+const TEASE=[[APPS[0],'Sparrow Notes','A notes app I’m designing and building.'],[APPS[1],'Stride','An app for habits, counters and reminders.']];
+const teasers=id=>`<section class="feature" ${id?`id="${id}"`:''}><div class="teasers">${TEASE.map(([a,n,l])=>`<div class="teaser">${a.img}<div><span class="kicker">${a.m}</span><h3>${n}</h3><p>${l}</p><span class="soon">${a.soon}</span></div></div>`).join('')}</div><p class="early">Want an early look? <a data-hello>Say hello</a>.</p></section>`;
+const PAGES=[['home','Home'],['about','About'],['projects','Projects'],...(SHOW_LIFE?[['life','Life']]:[])];
+document.getElementById('app').innerHTML=`
+<header><div class="logo">daniel<span>.</span></div><nav>${PAGES.map(p=>`<a data-to="${p[0]}">${p[1]}</a>`).join('')}</nav><a class="btn" data-hello>Say hello</a></header>
+<main data-page="home">
+<section class="hero"><div><h1>Hi, I’m <span>Daniel.</span></h1><p>${HELLO[1]}</p><p>${HELLO[2]}</p></div><div class="pf"><img src="assets/site/b02b480e8d4f.jpg" alt="Anime portrait of Daniel"></div></section>
+${appSections(true)}${capstone('')}<div class="links" style="justify-content:center;margin-bottom:20px"><a data-to="projects" data-sec="robotics">All robotics projects</a></div>
+${teasers()}
+</main>
+<main data-page="about" hidden>
+<h1 class="title">About</h1>
+<div class="story"><img src="assets/site/f7147d1db86e.jpg" alt="Daniel"><div>
+<div class="part"><b>My story</b><p>I’m a person who likes to build and learn, and to create tools that make my life easier.</p><p>My background is in Mechatronics and Robotics Engineering from Queen’s University.</p><p>I recently got into Swift and building with AI. As I go further into it, I’m enjoying learning more about AI and system design, and also their limitations.</p><p>I’m excited about robotics and AI, and I want to learn more about how the two fit together.</p></div>
+<div class="part"><b>How I see things</b><p>I learn best by making something.</p><p>I like using AI to build and prototype ideas quickly. The more I use it, the more I see its limitations, and that makes me want to learn more and dive deeper into the subject.</p></div>
+<div class="part"><b>Right now</b><p>I’m getting Sparrow Notes ready for beta and building tools that make working with Claude easier. Off the clock I’m on skis, on the golf course, or deep into a new hobby.</p></div>
+<div class="reach"><b>Get in touch</b><p>If you’d like to talk, or have advice on any of these topics, please reach out. I’d like to hear what you find interesting and useful.</p><a class="btn" data-hello>Say hello</a></div>
+<a class="cv" href="assets/docs/resume.pdf" ${ext}>Looking for my work history? Read my resume →</a>
+</div></div>
+</main>
+<main data-page="projects" hidden>
+<h1 class="title">Projects</h1>
+<section class="gh" id="gh">${CONTRIB?activity(CONTRIB):''}</section>
+${appSections(false)}
+${capstone()}
+<h3 class="group">More robotics</h3><div class="tabs" id="rtabs">${REST.map((r,i)=>`<button data-i="${i}">${r[1]}</button>`).join('')}</div><div class="panel" id="rpanel"></div>
+${teasers('p-apps')}
+${SHOW_LIFE?`<h3 class="group" id="p-ai">My AI workflow</h3><div class="write"><b>How I work with AI</b><span>Your words go here.</span></div>`:''}
+</main>
+${SHOW_LIFE?`<main data-page="life" hidden><h1 class="title">Life</h1><div class="tabs lifetabs">${['faves',...L].map(k=>`<button data-tab="${k}">${k==='faves'?'Favourites':S[k].label}</button>`).join('')}</div><div class="feed js-reveal" id="feed"></div></main>`:''}
+<h2 id="contact">Say hello</h2>
+<div class="contact"><a href="mailto:daniel.dubinko@gmail.com"><b>Email</b><span>daniel.dubinko@gmail.com</span></a><a href="https://www.linkedin.com/in/danieldubinko/" ${ext}><b>LinkedIn</b><span>in/danieldubinko</span></a><a href="https://github.com/dannydubinko" ${ext}><b>GitHub</b><span>dannydubinko</span></a><a href="assets/docs/resume.pdf" ${ext}><b>Resume</b><span>Open the PDF</span></a></div>
+<footer><span>© Daniel Dubinko</span></footer>`;
+const app=document.getElementById('app');
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
+function robot(i){app.querySelectorAll('#rtabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));document.getElementById('rpanel').innerHTML=panel(i)}
+function life(tab){app.querySelectorAll('.lifetabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));const f=document.getElementById('feed');f.innerHTML=feed(tab);[...f.children].forEach(el=>seen.observe(el))}
+function go(page,sec){history.replaceState(null,'',page==='home'?location.pathname:'#'+page);app.querySelectorAll('main').forEach(m=>m.hidden=m.dataset.page!==page);app.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.to===page));if(page==='life')life('faves');window.scrollTo({top:0,behavior:'instant'});if(sec&&sec!=='apps')document.getElementById('p-'+sec).scrollIntoView({behavior:'instant'})}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),r=e.target.closest('#rtabs button'),a=e.target.closest('[data-to]');
+ if(t){life(t.dataset.tab);const m=app.querySelector('main[data-page=life]');window.scrollTo({top:Math.min(scrollY,m.querySelector('.title').offsetTop+m.querySelector('.title').offsetHeight),behavior:'instant'})}
+ else if(r)robot(+r.dataset.i);else if(a)go(a.dataset.to,a.dataset.sec);else if(e.target.closest('[data-hello]'))document.getElementById('contact').scrollIntoView({behavior:'smooth'})});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('sq'))e.target.click()});
+robot(0);
+const asked=location.hash.slice(1);
+go(PAGES.some(p=>p[0]===asked)?asked:'home');
+// the newest activity, when the site can reach the file (a GitHub Action writes it each day)
+fetch('assets/data/contributions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{document.getElementById('gh').innerHTML=activity(d)}).catch(()=>{});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.sq').forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--ry',(x-.5)*22+'deg');el.style.setProperty('--rx',(.5-y)*22+'deg')});
+ el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+});
+</script></body></html>

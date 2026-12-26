@@ -1,0 +1,29 @@
+name: Update GitHub activity
+# Runs once a day, only on the default branch. It saves the contribution calendar that the Projects page draws.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/contributions.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Save and publish when the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/data/contributions.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update GitHub activity"
+          git push
+          # a push from a workflow does not rebuild Pages by itself, so ask for a build
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
